@@ -17072,6 +17072,15 @@
       "day": 2,
       "content": "Tatou",
       "color": "#86efac"
+    },
+    {
+      "id": "2132",
+      "year": 2026,
+      "month": 12,
+      "staff": "櫻田",
+      "day": 9,
+      "content": "Tatou",
+      "color": "#86efac"
     }
   ],
   "staff": [
@@ -17096,7 +17105,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2132,
+  "next_id": 2133,
   "reminders": [
     {
       "id": "1",
