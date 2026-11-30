@@ -17144,6 +17144,15 @@
       "day": 28,
       "content": "JMU 津 5313\n大洋電機　ソフト完成　1月中旬　技師派遣1月下旬\n海上公試2027/1月末\n2027/2/20竣工",
       "color": "#3b82f6"
+    },
+    {
+      "id": "2140",
+      "year": 2026,
+      "month": 12,
+      "staff": "野村",
+      "day": 10,
+      "content": "DRAGON SKY/Portland",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -17168,7 +17177,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2140,
+  "next_id": 2141,
   "reminders": [
     {
       "id": "1",
