@@ -17063,6 +17063,15 @@
       "day": 9,
       "content": "東北電技SOL　打ち合わせ",
       "color": "#bfdbfe"
+    },
+    {
+      "id": "2131",
+      "year": 2026,
+      "month": 12,
+      "staff": "櫻田",
+      "day": 2,
+      "content": "通院→Tatou",
+      "color": "#86efac"
     }
   ],
   "staff": [
@@ -17087,7 +17096,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2131,
+  "next_id": 2132,
   "reminders": [
     {
       "id": "1",
