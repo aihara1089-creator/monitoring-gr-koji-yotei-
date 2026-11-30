@@ -17081,6 +17081,15 @@
       "day": 9,
       "content": "Tatou",
       "color": "#86efac"
+    },
+    {
+      "id": "2133",
+      "year": 2026,
+      "month": 12,
+      "staff": "水梨",
+      "day": 23,
+      "content": "定例(派遣元)",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -17105,7 +17114,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2133,
+  "next_id": 2134,
   "reminders": [
     {
       "id": "1",
