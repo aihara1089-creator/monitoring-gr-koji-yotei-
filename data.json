@@ -17180,6 +17180,15 @@
       "day": 13,
       "content": "DRAGON SKY/Portland",
       "color": "#3b82f6"
+    },
+    {
+      "id": "2144",
+      "year": 2026,
+      "month": 12,
+      "staff": "川北",
+      "day": 7,
+      "content": "MAYASAN /CYBER",
+      "color": "#8b5cf6"
     }
   ],
   "staff": [
@@ -17204,7 +17213,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2144,
+  "next_id": 2145,
   "reminders": [
     {
       "id": "1",
