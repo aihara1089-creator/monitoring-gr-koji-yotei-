@@ -17117,6 +17117,15 @@
       "day": 21,
       "content": "S3157\n2027/1竣工\nECC内HUB送付済\nVSAT開通：1/20以降",
       "color": "#3B82F6"
+    },
+    {
+      "id": "2137",
+      "year": 2027,
+      "month": 1,
+      "staff": "MSR森",
+      "day": 22,
+      "content": "S3157\n2027/1竣工\nECC内HUB送付済\nVSAT開通：1/20以降",
+      "color": "#3B82F6"
     }
   ],
   "staff": [
@@ -17141,7 +17150,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2137,
+  "next_id": 2138,
   "reminders": [
     {
       "id": "1",
