@@ -17270,6 +17270,15 @@
       "day": 8,
       "content": "MSR　14:00～台場",
       "color": "#86efac"
+    },
+    {
+      "id": "2155",
+      "year": 2026,
+      "month": 12,
+      "staff": "備考",
+      "day": 9,
+      "content": "MSR　14:00～台場",
+      "color": "#86efac"
     }
   ],
   "staff": [
@@ -17294,7 +17303,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2155,
+  "next_id": 2156,
   "reminders": [
     {
       "id": "1",
