@@ -17342,6 +17342,15 @@
       "day": 24,
       "content": "FLORA PIONEER\n古野・JRCS・\n9月DOCKにてLAN配線\n10月　日本寄港時に搭載",
       "color": "#3B82F6"
+    },
+    {
+      "id": "2170",
+      "year": 2027,
+      "month": 3,
+      "staff": "村上",
+      "day": 23,
+      "content": "PRINCESS ROYAL\nドックは2年後。MOLDBがネットワーク方針を調整中。",
+      "color": "#3B82F6"
     }
   ],
   "staff": [
@@ -17366,7 +17375,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2170,
+  "next_id": 2171,
   "reminders": [
     {
       "id": "1",
