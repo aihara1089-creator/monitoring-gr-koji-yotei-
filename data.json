@@ -17315,6 +17315,15 @@
       "day": 12,
       "content": "HUDONG H1796A\n2027/2/17竣工",
       "color": "#8b5cf6"
+    },
+    {
+      "id": "2167",
+      "year": 2027,
+      "month": 2,
+      "staff": "石井",
+      "day": 3,
+      "content": "S1642\n海上試運転　2027/2/B 　初サイバー",
+      "color": "#8b5cf6"
     }
   ],
   "staff": [
@@ -17339,7 +17348,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2167,
+  "next_id": 2168,
   "reminders": [
     {
       "id": "1",
