@@ -17333,6 +17333,15 @@
       "day": 23,
       "content": "FLORA PIONEER\n古野・JRCS・\n9月DOCKにてLAN配線\n10月　日本寄港時に搭載",
       "color": "#3B82F6"
+    },
+    {
+      "id": "2169",
+      "year": 2027,
+      "month": 3,
+      "staff": "野村",
+      "day": 24,
+      "content": "FLORA PIONEER\n古野・JRCS・\n9月DOCKにてLAN配線\n10月　日本寄港時に搭載",
+      "color": "#3B82F6"
     }
   ],
   "staff": [
@@ -17357,7 +17366,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2169,
+  "next_id": 2170,
   "reminders": [
     {
       "id": "1",
