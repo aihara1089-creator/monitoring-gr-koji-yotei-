@@ -17360,6 +17360,15 @@
       "day": 24,
       "content": "PRINCESS ROYAL\nドックは2年後。MOLDBがネットワーク方針を調整中。",
       "color": "#8b5cf6"
+    },
+    {
+      "id": "2172",
+      "year": 2027,
+      "month": 3,
+      "staff": "TOWATECHNO",
+      "day": 2,
+      "content": "大島11163",
+      "color": "#8b5cf6"
     }
   ],
   "staff": [
@@ -17384,7 +17393,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2172,
+  "next_id": 2173,
   "reminders": [
     {
       "id": "1",
