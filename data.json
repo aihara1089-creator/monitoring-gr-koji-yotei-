@@ -17279,6 +17279,15 @@
       "day": 29,
       "content": "年休",
       "color": "#fca5a5"
+    },
+    {
+      "id": "2158",
+      "year": 2026,
+      "month": 12,
+      "staff": "松永",
+      "day": 21,
+      "content": "在宅",
+      "color": "#fdba74"
     }
   ],
   "staff": [
@@ -17303,7 +17312,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2158,
+  "next_id": 2159,
   "reminders": [
     {
       "id": "1",
