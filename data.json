@@ -17396,6 +17396,15 @@
       "day": 5,
       "content": "大島11163　ENSEMBLE WINDS\t\n竣工：3/12　MOLDB\nローターセイル・WC連携・サイバー導入",
       "color": "#8b5cf6"
+    },
+    {
+      "id": "2176",
+      "year": 2027,
+      "month": 3,
+      "staff": "MSR森",
+      "day": 2,
+      "content": "DAMEN　552213\n竣工：3/15",
+      "color": "#8b5cf6"
     }
   ],
   "staff": [
@@ -17420,7 +17429,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2176,
+  "next_id": 2177,
   "reminders": [
     {
       "id": "1",
