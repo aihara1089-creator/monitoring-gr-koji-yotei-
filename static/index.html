@@ -158,7 +158,7 @@
     .span-bar.bar-light .remind-dot { background: #1e293b; }
     /* バーセルはクリック可能だがaddボタンは非表示 */
     td.day-cell.has-bar { padding: 2px 0; }
-    td.day-cell.bar-cont { cursor: default; }  /* 中間・終端は+ボタン不要 */
+    td.day-cell.bar-cont { cursor: pointer; }  /* 中間・終端でもバー下の空き部分から追加可能 */
     td.day-cell.bar-cont .add-btn-cell { display: none !important; }
     /* ===== バー上オーバーレイラベル ===== */
     /* スロット位置合わせ用スペーサー（null スロット） */
@@ -1249,7 +1249,9 @@ function renderTable() {
         isCont  ? 'bar-cont' : ''
       ].filter(Boolean).join(' ');
 
-      const clickHandler = isCont ? '' : `onclick="cellClick('${staffName}', ${d.day}, event)"`;
+      // バーの途中・終端のセルでも、バー以外の空き部分をクリックすれば同じ日に予定を追加できる
+      // （バー自体のクリックは cellClick 内で除外され、従来どおりバー編集になる）
+      const clickHandler = `onclick="cellClick('${staffName}', ${d.day}, event)"`;
       // D&D: セルを drop ターゲットにする
       html += `<td class="${cellCls}" ${clickHandler}`
             + ` data-staff="${staffName}" data-day="${d.day}" data-dtype="${tdDtype}"`
