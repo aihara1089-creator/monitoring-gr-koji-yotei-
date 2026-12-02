@@ -17270,6 +17270,15 @@
       "day": 14,
       "content": "DRAGON SKY/インドネシア",
       "color": "#8b5cf6"
+    },
+    {
+      "id": "2161",
+      "year": 2026,
+      "month": 12,
+      "staff": "備考",
+      "day": 9,
+      "content": "忘年会 seawise",
+      "color": "#fef08a"
     }
   ],
   "staff": [
@@ -17294,7 +17303,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2161,
+  "next_id": 2162,
   "reminders": [
     {
       "id": "1",
