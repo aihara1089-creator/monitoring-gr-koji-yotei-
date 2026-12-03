@@ -17477,6 +17477,15 @@
       "day": 4,
       "content": "午後半休",
       "color": "#fca5a5"
+    },
+    {
+      "id": "2186",
+      "year": 2026,
+      "month": 12,
+      "staff": "櫻田",
+      "day": 4,
+      "content": "在宅",
+      "color": "#fdba74"
     }
   ],
   "staff": [
@@ -17501,7 +17510,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2186,
+  "next_id": 2187,
   "reminders": [
     {
       "id": "1",
