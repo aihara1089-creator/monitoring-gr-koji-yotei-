@@ -17495,6 +17495,15 @@
       "day": 14,
       "content": "午前休：通院",
       "color": "#fca5a5"
+    },
+    {
+      "id": "2188",
+      "year": 2026,
+      "month": 12,
+      "staff": "備考",
+      "day": 17,
+      "content": "27MR　部内会議",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -17519,7 +17528,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2188,
+  "next_id": 2189,
   "reminders": [
     {
       "id": "1",
