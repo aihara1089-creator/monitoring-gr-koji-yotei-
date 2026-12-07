@@ -17558,6 +17558,15 @@
       "day": 11,
       "content": "在宅",
       "color": "#fdba74"
+    },
+    {
+      "id": "2197",
+      "year": 2026,
+      "month": 12,
+      "staff": "備考",
+      "day": 28,
+      "content": "完成締め",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -17582,7 +17591,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2197,
+  "next_id": 2198,
   "reminders": [
     {
       "id": "1",
