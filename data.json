@@ -17576,6 +17576,15 @@
       "day": 18,
       "content": "不在(健診のため)",
       "color": "#fca5a5"
+    },
+    {
+      "id": "2199",
+      "year": 2027,
+      "month": 3,
+      "staff": "TSSD",
+      "day": 8,
+      "content": "HO2378",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -17600,7 +17609,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2199,
+  "next_id": 2200,
   "reminders": [
     {
       "id": "1",
