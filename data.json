@@ -17531,6 +17531,15 @@
       "day": 7,
       "content": "AM在宅",
       "color": "#fdba74"
+    },
+    {
+      "id": "2194",
+      "year": 2026,
+      "month": 12,
+      "staff": "高橋",
+      "day": 1,
+      "content": "在宅",
+      "color": "#fdba74"
     }
   ],
   "staff": [
@@ -17555,7 +17564,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2194,
+  "next_id": 2195,
   "reminders": [
     {
       "id": "1",
