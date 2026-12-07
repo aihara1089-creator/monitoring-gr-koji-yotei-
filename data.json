@@ -17522,6 +17522,15 @@
       "day": 15,
       "content": "AM：NK（K-PRO）",
       "color": "#3b82f6"
+    },
+    {
+      "id": "2191",
+      "year": 2026,
+      "month": 12,
+      "staff": "井手",
+      "day": 8,
+      "content": "AM在宅",
+      "color": "#fdba74"
     }
   ],
   "staff": [
@@ -17546,7 +17555,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2191,
+  "next_id": 2192,
   "reminders": [
     {
       "id": "1",
