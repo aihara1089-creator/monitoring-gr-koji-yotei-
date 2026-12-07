@@ -17567,6 +17567,15 @@
       "day": 28,
       "content": "完成締め",
       "color": "#3b82f6"
+    },
+    {
+      "id": "2198",
+      "year": 2027,
+      "month": 1,
+      "staff": "水梨",
+      "day": 18,
+      "content": "不在(健診のため)",
+      "color": "#ef4444"
     }
   ],
   "staff": [
@@ -17591,7 +17600,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2198,
+  "next_id": 2199,
   "reminders": [
     {
       "id": "1",
