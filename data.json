@@ -17513,6 +17513,15 @@
       "day": 11,
       "content": "SLA打ち合わせ（常石垣野さん）",
       "color": "#bfdbfe"
+    },
+    {
+      "id": "2190",
+      "year": 2026,
+      "month": 12,
+      "staff": "井手",
+      "day": 15,
+      "content": "AM：NK（K-PRO）",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -17537,7 +17546,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2190,
+  "next_id": 2191,
   "reminders": [
     {
       "id": "1",
