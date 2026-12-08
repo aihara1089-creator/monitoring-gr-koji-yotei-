@@ -17711,6 +17711,15 @@
       "day": 21,
       "content": "TOWA TECHNO打ち合わせ",
       "color": "#bfdbfe"
+    },
+    {
+      "id": "2215",
+      "year": 2026,
+      "month": 12,
+      "staff": "井手",
+      "day": 9,
+      "content": "seawise SLA打ち合わせ（sw、常ソル）\n14:00～",
+      "color": "#bfdbfe"
     }
   ],
   "staff": [
@@ -17735,7 +17744,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2215,
+  "next_id": 2216,
   "reminders": [
     {
       "id": "1",
