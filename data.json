@@ -17720,6 +17720,15 @@
       "day": 9,
       "content": "seawise SLA打ち合わせ（sw、常ソル）\n14:00～",
       "color": "#bfdbfe"
+    },
+    {
+      "id": "2216",
+      "year": 2026,
+      "month": 12,
+      "staff": "石井",
+      "day": 9,
+      "content": "seawise SLA打ち合わせ（sw、常ソル）\n14:00～",
+      "color": "#bfdbfe"
     }
   ],
   "staff": [
@@ -17744,7 +17753,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2216,
+  "next_id": 2217,
   "reminders": [
     {
       "id": "1",
