@@ -17666,6 +17666,15 @@
       "day": 19,
       "content": "HO2379",
       "color": "#8b5cf6"
+    },
+    {
+      "id": "2209",
+      "year": 2027,
+      "month": 2,
+      "staff": "TSSD",
+      "day": 1,
+      "content": "HO2584 \n竣工2/28",
+      "color": "#8b5cf6"
     }
   ],
   "staff": [
@@ -17690,7 +17699,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2209,
+  "next_id": 2210,
   "reminders": [
     {
       "id": "1",
