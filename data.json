@@ -17747,6 +17747,15 @@
       "day": 9,
       "content": "MAYASAN /CYBER 伊勢\n12/9 pm - 12/10 am",
       "color": "#8b5cf6"
+    },
+    {
+      "id": "2219",
+      "year": 2026,
+      "month": 12,
+      "staff": "相原",
+      "day": 23,
+      "content": "アドテック",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -17771,7 +17780,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2219,
+  "next_id": 2220,
   "reminders": [
     {
       "id": "1",
