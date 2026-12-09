@@ -17963,6 +17963,15 @@
       "day": 6,
       "content": "HO2576 1/6～FOCUS閲覧要望",
       "color": "#3b82f6"
+    },
+    {
+      "id": "2243",
+      "year": 2026,
+      "month": 12,
+      "staff": "井手",
+      "day": 14,
+      "content": "NYK 11:00～",
+      "color": "#bfdbfe"
     }
   ],
   "staff": [
@@ -17989,7 +17998,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2243,
+  "next_id": 2244,
   "reminders": [
     {
       "id": "1",
