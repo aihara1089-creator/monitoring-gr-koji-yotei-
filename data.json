@@ -17945,6 +17945,15 @@
       "day": 21,
       "content": "移動（福島）",
       "color": "#bfdbfe"
+    },
+    {
+      "id": "2241",
+      "year": 2026,
+      "month": 12,
+      "staff": "相原",
+      "day": 14,
+      "content": "NYK",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -17970,7 +17979,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2241,
+  "next_id": 2242,
   "reminders": [
     {
       "id": "1",
