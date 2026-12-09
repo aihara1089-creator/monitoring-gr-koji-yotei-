@@ -17954,6 +17954,15 @@
       "day": 14,
       "content": "NYK",
       "color": "#3b82f6"
+    },
+    {
+      "id": "2242",
+      "year": 2027,
+      "month": 1,
+      "staff": "MOL/MOLDB",
+      "day": 6,
+      "content": "HO2576 1/6～FOCUS閲覧要望",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -17980,7 +17989,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2242,
+  "next_id": 2243,
   "reminders": [
     {
       "id": "1",
