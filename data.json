@@ -17963,6 +17963,15 @@
       "day": 14,
       "content": "NYK 11:00～",
       "color": "#bfdbfe"
+    },
+    {
+      "id": "2244",
+      "year": 2026,
+      "month": 12,
+      "staff": "野村",
+      "day": 14,
+      "content": "NYK 11:00～",
+      "color": "#bfdbfe"
     }
   ],
   "staff": [
@@ -17989,7 +17998,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2244,
+  "next_id": 2245,
   "reminders": [
     {
       "id": "1",
