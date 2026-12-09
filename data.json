@@ -17936,6 +17936,15 @@
       "day": 31,
       "content": "JMU LNGバンカリング船 ガストライアル乗船",
       "color": "#bfdbfe"
+    },
+    {
+      "id": "2240",
+      "year": 2027,
+      "month": 1,
+      "staff": "技術部：山田",
+      "day": 21,
+      "content": "移動（福島）",
+      "color": "#bfdbfe"
     }
   ],
   "staff": [
@@ -17961,7 +17970,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2240,
+  "next_id": 2241,
   "reminders": [
     {
       "id": "1",
