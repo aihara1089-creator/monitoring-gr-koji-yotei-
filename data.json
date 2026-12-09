@@ -17855,6 +17855,87 @@
       "day": 22,
       "content": "JMU LNGバンカリング船ガストライアル乗船",
       "color": "#bfdbfe"
+    },
+    {
+      "id": "2231",
+      "year": 2027,
+      "month": 1,
+      "staff": "技術部：山田",
+      "day": 23,
+      "content": "JMU LNGバンカリング船ガストライアル乗船",
+      "color": "#bfdbfe"
+    },
+    {
+      "id": "2232",
+      "year": 2027,
+      "month": 1,
+      "staff": "技術部：山田",
+      "day": 24,
+      "content": "JMU LNGバンカリング船ガストライアル乗船",
+      "color": "#bfdbfe"
+    },
+    {
+      "id": "2233",
+      "year": 2027,
+      "month": 1,
+      "staff": "技術部：山田",
+      "day": 25,
+      "content": "JMU LNGバンカリング船ガストライアル乗船",
+      "color": "#bfdbfe"
+    },
+    {
+      "id": "2234",
+      "year": 2027,
+      "month": 1,
+      "staff": "技術部：山田",
+      "day": 26,
+      "content": "JMU LNGバンカリング船ガストライアル乗船",
+      "color": "#bfdbfe"
+    },
+    {
+      "id": "2235",
+      "year": 2027,
+      "month": 1,
+      "staff": "技術部：山田",
+      "day": 27,
+      "content": "JMU LNGバンカリング船ガストライアル乗船",
+      "color": "#bfdbfe"
+    },
+    {
+      "id": "2236",
+      "year": 2027,
+      "month": 1,
+      "staff": "技術部：山田",
+      "day": 28,
+      "content": "JMU LNGバンカリング船ガストライアル乗船",
+      "color": "#bfdbfe"
+    },
+    {
+      "id": "2237",
+      "year": 2027,
+      "month": 1,
+      "staff": "技術部：山田",
+      "day": 29,
+      "content": "JMU LNGバンカリング船ガストライアル乗船",
+      "color": "#bfdbfe"
+    },
+    {
+      "id": "2238",
+      "year": 2027,
+      "month": 1,
+      "staff": "技術部：山田",
+      "day": 30,
+      "content": "JMU LNGバンカリング船ガストライアル乗船",
+      "color": "#bfdbfe"
+    },
+    {
+      "id": "2239",
+      "year": 2027,
+      "month": 1,
+      "staff": "技術部：山田",
+      "day": 31,
+      "content": "JMU LNGバンカリング船ガストライアル乗船",
+      "color": "#bfdbfe"
     }
   ],
   "staff": [
@@ -17880,7 +17961,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2231,
+  "next_id": 2240,
   "reminders": [
     {
       "id": "1",
