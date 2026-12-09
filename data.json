@@ -17846,6 +17846,15 @@
       "day": 15,
       "content": "在宅勤務",
       "color": "#fdba74"
+    },
+    {
+      "id": "2230",
+      "year": 2027,
+      "month": 1,
+      "staff": "技術部：山田",
+      "day": 22,
+      "content": "JMU LNGバンカリング船ガストライアル乗船",
+      "color": "#bfdbfe"
     }
   ],
   "staff": [
@@ -17871,7 +17880,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2230,
+  "next_id": 2231,
   "reminders": [
     {
       "id": "1",
