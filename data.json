@@ -17783,6 +17783,15 @@
       "day": 21,
       "content": "GRAND SAKURA EMS関連スイッチ船積み\nメールPCのTVアップデート依頼",
       "color": "#3b82f6"
+    },
+    {
+      "id": "2223",
+      "year": 2026,
+      "month": 12,
+      "staff": "技術部：山田",
+      "day": 21,
+      "content": "JMU鶴見出張",
+      "color": "#bfdbfe"
     }
   ],
   "staff": [
@@ -17808,7 +17817,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2223,
+  "next_id": 2224,
   "reminders": [
     {
       "id": "1",
