@@ -17792,6 +17792,33 @@
       "day": 21,
       "content": "JMU鶴見出張",
       "color": "#bfdbfe"
+    },
+    {
+      "id": "2224",
+      "year": 2026,
+      "month": 12,
+      "staff": "技術部：山田",
+      "day": 22,
+      "content": "JMU鶴見出張",
+      "color": "#bfdbfe"
+    },
+    {
+      "id": "2225",
+      "year": 2026,
+      "month": 12,
+      "staff": "技術部：山田",
+      "day": 23,
+      "content": "JMU鶴見出張",
+      "color": "#bfdbfe"
+    },
+    {
+      "id": "2226",
+      "year": 2026,
+      "month": 12,
+      "staff": "技術部：山田",
+      "day": 24,
+      "content": "JMU鶴見出張",
+      "color": "#bfdbfe"
     }
   ],
   "staff": [
@@ -17817,7 +17844,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2224,
+  "next_id": 2227,
   "reminders": [
     {
       "id": "1",
