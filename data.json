@@ -17837,6 +17837,15 @@
       "day": 29,
       "content": "年休",
       "color": "#fca5a5"
+    },
+    {
+      "id": "2229",
+      "year": 2026,
+      "month": 12,
+      "staff": "技術部：山田",
+      "day": 15,
+      "content": "在宅勤務",
+      "color": "#fdba74"
     }
   ],
   "staff": [
@@ -17862,7 +17871,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2229,
+  "next_id": 2230,
   "reminders": [
     {
       "id": "1",
