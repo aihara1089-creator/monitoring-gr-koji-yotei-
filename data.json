@@ -17765,6 +17765,24 @@
       "day": 19,
       "content": "GRAND SAKURA EMS機器船積み",
       "color": "#3b82f6"
+    },
+    {
+      "id": "2221",
+      "year": 2026,
+      "month": 12,
+      "staff": "サイバーセキュリティー",
+      "day": 20,
+      "content": "GRAND SAKURA EMS機器船積み",
+      "color": "#3b82f6"
+    },
+    {
+      "id": "2222",
+      "year": 2026,
+      "month": 12,
+      "staff": "サイバーセキュリティー",
+      "day": 21,
+      "content": "GRAND SAKURA EMS機器船積み",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -17789,7 +17807,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2221,
+  "next_id": 2223,
   "reminders": [
     {
       "id": "1",
