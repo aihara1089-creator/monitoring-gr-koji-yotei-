@@ -83,6 +83,8 @@
     td.day-cell { width: 44px; max-width: 44px; cursor: pointer; position: relative; padding: 2px; overflow: hidden; box-sizing: border-box; }
     td.day-cell:hover { background: #eff6ff; }
     td.sat-cell, td.sun-cell, td.hol-cell { background: #fff1f2; }
+    /* 区切り線を太くする担当者行（下罫線）。対象は THICK_BOTTOM_STAFF で指定 */
+    tr.thick-bottom > td { border-bottom: 3px solid #475569; }
 
     /* セル内の予定タグ（単独日） */
     .entry-tag { display: block; background: #3b82f6; color: #fff; border-radius: 4px; padding: 2px 4px; font-size: 10px; line-height: 1.3; margin-bottom: 2px; cursor: pointer; position: relative; word-break: break-all; }
@@ -1116,6 +1118,9 @@ function buildSpanInfo(schedules, days) {
   return { spanInfo, entryMap };
 }
 
+// 下の罫線を太線にする担当者（グループの区切り）
+const THICK_BOTTOM_STAFF = ['seawise船'];
+
 // ===== テーブル描画 =====
 function renderTable() {
   if (!scheduleData) return;
@@ -1206,7 +1211,8 @@ function renderTable() {
     // 担当者行: tr自体はdraggableにしない（セルD&Dと干渉するため）
     // ⠿ ハンドルspanだけをdraggableにし、td.staff-nameをdrop受け口にする
     const staffIdx = staffList.indexOf(staffName);
-    html += `<tr class="staff-row" data-staff="${escHtml(staffName)}" data-idx="${staffIdx}">`;
+    const thickCls = THICK_BOTTOM_STAFF.includes(staffName) ? ' thick-bottom' : '';
+    html += `<tr class="staff-row${thickCls}" data-staff="${escHtml(staffName)}" data-idx="${staffIdx}">`;
     html += `<td class="staff-name" title="${staffName}"
       ondragover="onRowDragOver(event,${staffIdx})"
       ondragleave="onRowDragLeave(event)"
