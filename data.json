@@ -17972,6 +17972,15 @@
       "day": 14,
       "content": "NYK 11:00～",
       "color": "#bfdbfe"
+    },
+    {
+      "id": "2245",
+      "year": 2026,
+      "month": 12,
+      "staff": "MOL/MOLDB",
+      "day": 23,
+      "content": "Firewall追加\nETA 12/23\nPALEMBANG",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -17998,7 +18007,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2245,
+  "next_id": 2246,
   "reminders": [
     {
       "id": "1",
