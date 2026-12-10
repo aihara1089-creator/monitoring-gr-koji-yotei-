@@ -18062,6 +18062,15 @@
       "day": 23,
       "content": "S1639　試運転　FTデータ確認　12/15-23",
       "color": "#3b82f6"
+    },
+    {
+      "id": "2255",
+      "year": 2026,
+      "month": 12,
+      "staff": "seawise船",
+      "day": 16,
+      "content": "KAKARIKI TV\n12/16　0600-0900UTC\n陸上ダイレクト送信に変更",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -18088,7 +18097,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2255,
+  "next_id": 2256,
   "reminders": [
     {
       "id": "1",
