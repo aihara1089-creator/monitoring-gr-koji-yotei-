@@ -18071,6 +18071,15 @@
       "day": 16,
       "content": "KAKARIKI TV\n12/16　0600-0900UTC\n陸上ダイレクト送信に変更",
       "color": "#3b82f6"
+    },
+    {
+      "id": "2256",
+      "year": 2026,
+      "month": 12,
+      "staff": "備考",
+      "day": 21,
+      "content": "TOWA TECHNO\n打ち合わせ　/東京",
+      "color": "#bbf7d0"
     }
   ],
   "staff": [
@@ -18097,7 +18106,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2256,
+  "next_id": 2257,
   "reminders": [
     {
       "id": "1",
