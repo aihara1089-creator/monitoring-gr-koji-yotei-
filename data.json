@@ -18080,6 +18080,15 @@
       "day": 29,
       "content": "検収締め切り",
       "color": "#86efac"
+    },
+    {
+      "id": "2261",
+      "year": 2026,
+      "month": 12,
+      "staff": "高橋",
+      "day": 11,
+      "content": "AM在宅",
+      "color": "#fdba74"
     }
   ],
   "staff": [
@@ -18106,7 +18115,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2261,
+  "next_id": 2262,
   "reminders": [
     {
       "id": "1",
