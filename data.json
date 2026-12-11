@@ -18233,6 +18233,24 @@
       "day": 9,
       "content": "大島11142　リベラ\n竣工　2/19",
       "color": "#8b5cf6"
+    },
+    {
+      "id": "2278",
+      "year": 2027,
+      "month": 2,
+      "staff": "MSR森",
+      "day": 10,
+      "content": "大島11142　リベラ\n竣工　2/19",
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "2279",
+      "year": 2027,
+      "month": 2,
+      "staff": "MSR森",
+      "day": 11,
+      "content": "大島11142　リベラ\n竣工　2/19",
+      "color": "#8b5cf6"
     }
   ],
   "staff": [
@@ -18259,7 +18277,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2278,
+  "next_id": 2280,
   "reminders": [
     {
       "id": "1",
