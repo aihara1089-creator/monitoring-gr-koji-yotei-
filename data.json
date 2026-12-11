@@ -18251,6 +18251,15 @@
       "day": 11,
       "content": "大島11142　リベラ\n竣工　2/19",
       "color": "#8b5cf6"
+    },
+    {
+      "id": "2280",
+      "year": 2026,
+      "month": 12,
+      "staff": "石井",
+      "day": 14,
+      "content": "在宅",
+      "color": "#fdba74"
     }
   ],
   "staff": [
@@ -18277,7 +18286,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2280,
+  "next_id": 2281,
   "reminders": [
     {
       "id": "1",
