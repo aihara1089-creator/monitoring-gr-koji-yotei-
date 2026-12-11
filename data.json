@@ -18183,7 +18183,14 @@
       "remind_days_before": 7,
       "note": "動静確認",
       "created_at": "2026-12-10T02:29:27.918544"
+    },
+    {
+      "id": "8",
+      "schedule_id": "2259",
+      "remind_days_before": 3,
+      "note": "",
+      "created_at": "2026-12-11T00:17:52.541201"
     }
   ],
-  "reminder_next_id": 8
+  "reminder_next_id": 9
 }
