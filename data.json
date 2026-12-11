@@ -18089,6 +18089,15 @@
       "day": 11,
       "content": "AM在宅",
       "color": "#fdba74"
+    },
+    {
+      "id": "2262",
+      "year": 2027,
+      "month": 1,
+      "staff": "常石標準搭載",
+      "day": 23,
+      "content": "SC463 竣工",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -18115,7 +18124,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2262,
+  "next_id": 2263,
   "reminders": [
     {
       "id": "1",
