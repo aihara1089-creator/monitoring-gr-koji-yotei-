@@ -18107,6 +18107,15 @@
       "day": 22,
       "content": "納品締め切り",
       "color": "#86efac"
+    },
+    {
+      "id": "2260",
+      "year": 2026,
+      "month": 12,
+      "staff": "備考",
+      "day": 29,
+      "content": "検収締め切り",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -18133,7 +18142,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2260,
+  "next_id": 2261,
   "reminders": [
     {
       "id": "1",
