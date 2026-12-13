@@ -18260,6 +18260,15 @@
       "day": 14,
       "content": "在宅",
       "color": "#fdba74"
+    },
+    {
+      "id": "2281",
+      "year": 2026,
+      "month": 12,
+      "staff": "備考",
+      "day": 24,
+      "content": "楽々清算期限　12/24",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -18286,7 +18295,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2281,
+  "next_id": 2282,
   "reminders": [
     {
       "id": "1",
