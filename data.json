@@ -18296,6 +18296,15 @@
       "day": 21,
       "content": "金額改正期限",
       "color": "#bfdbfe"
+    },
+    {
+      "id": "2285",
+      "year": 2026,
+      "month": 12,
+      "staff": "備考",
+      "day": 17,
+      "content": "常石造船経営会議　0800",
+      "color": "#bfdbfe"
     }
   ],
   "staff": [
@@ -18322,7 +18331,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2285,
+  "next_id": 2286,
   "reminders": [
     {
       "id": "1",
