@@ -18404,6 +18404,15 @@
       "day": 30,
       "content": "MARVEL PELICAN\nAzbil IAS/DCS換装",
       "color": "#3b82f6"
+    },
+    {
+      "id": "2297",
+      "year": 2026,
+      "month": 12,
+      "staff": "備考",
+      "day": 23,
+      "content": "マンパワー・ウェルストーン実績入力",
+      "color": "#14b8a6"
     }
   ],
   "staff": [
@@ -18430,7 +18439,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2297,
+  "next_id": 2298,
   "reminders": [
     {
       "id": "1",
