@@ -18305,6 +18305,15 @@
       "day": 17,
       "content": "常石造船経営会議　0800",
       "color": "#bbf7d0"
+    },
+    {
+      "id": "2286",
+      "year": 2027,
+      "month": 3,
+      "staff": "MOL/MOLDB",
+      "day": 20,
+      "content": "MARVEL PELICAN\nAzbil IAS/DCS換装",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -18331,7 +18340,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2286,
+  "next_id": 2287,
   "reminders": [
     {
       "id": "1",
