@@ -18395,6 +18395,15 @@
       "day": 29,
       "content": "MARVEL PELICAN\nAzbil IAS/DCS換装",
       "color": "#3b82f6"
+    },
+    {
+      "id": "2296",
+      "year": 2027,
+      "month": 3,
+      "staff": "MOL/MOLDB",
+      "day": 30,
+      "content": "MARVEL PELICAN\nAzbil IAS/DCS換装",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -18421,7 +18430,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2296,
+  "next_id": 2297,
   "reminders": [
     {
       "id": "1",
