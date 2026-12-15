@@ -18269,6 +18269,15 @@
       "day": 24,
       "content": "楽々清算期限　12/24",
       "color": "#10b981"
+    },
+    {
+      "id": "2282",
+      "year": 2026,
+      "month": 12,
+      "staff": "seawise船",
+      "day": 15,
+      "content": "Royal Topaz TV対応",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -18295,7 +18304,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2282,
+  "next_id": 2283,
   "reminders": [
     {
       "id": "1",
