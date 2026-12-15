@@ -18467,6 +18467,15 @@
       "day": 26,
       "content": "SS388　竣工1/26",
       "color": "#3b82f6"
+    },
+    {
+      "id": "2305",
+      "year": 2026,
+      "month": 12,
+      "staff": "備考",
+      "day": 23,
+      "content": "出張精算確認期限",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -18493,7 +18502,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2305,
+  "next_id": 2306,
   "reminders": [
     {
       "id": "1",
