@@ -18287,6 +18287,15 @@
       "day": 17,
       "content": "MSR長谷川さん打ち合わせ　16:00～",
       "color": "#bbf7d0"
+    },
+    {
+      "id": "2284",
+      "year": 2026,
+      "month": 12,
+      "staff": "備考",
+      "day": 21,
+      "content": "金額改正期限",
+      "color": "#bfdbfe"
     }
   ],
   "staff": [
@@ -18313,7 +18322,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2284,
+  "next_id": 2285,
   "reminders": [
     {
       "id": "1",
