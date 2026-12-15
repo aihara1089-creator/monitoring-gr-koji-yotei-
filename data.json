@@ -18476,6 +18476,15 @@
       "day": 23,
       "content": "出張精算確認期限",
       "color": "#10b981"
+    },
+    {
+      "id": "2306",
+      "year": 2026,
+      "month": 12,
+      "staff": "井手",
+      "day": 16,
+      "content": "seawise　15～",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -18502,7 +18511,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2306,
+  "next_id": 2307,
   "reminders": [
     {
       "id": "1",
