@@ -18512,6 +18512,15 @@
       "day": 20,
       "content": "SC461 竣工",
       "color": "#3b82f6"
+    },
+    {
+      "id": "2310",
+      "year": 2027,
+      "month": 1,
+      "staff": "川北",
+      "day": 7,
+      "content": "KHI 坂出 1771　CERULEAN NEXUS\nテレグラフエージェント\n1/8以降FT？  MOLMAT,MOLTTと調整。\nサイバー導入\n1/18～ガストライアル　そのまま竣工\n未受注。　RURI WAVEでMSRへ発注\nDL：JRCS（造船所指示で改造済み）",
+      "color": "#8b5cf6"
     }
   ],
   "staff": [
@@ -18538,7 +18547,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2310,
+  "next_id": 2311,
   "reminders": [
     {
       "id": "1",
