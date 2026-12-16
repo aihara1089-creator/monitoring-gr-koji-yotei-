@@ -18620,6 +18620,15 @@
       "day": 1,
       "content": "ASIAN PROGRESS VI",
       "color": "#3b82f6"
+    },
+    {
+      "id": "2322",
+      "year": 2027,
+      "month": 2,
+      "staff": "サイバーセキュリティー",
+      "day": 1,
+      "content": "ONYX ACE",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -18646,7 +18655,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2322,
+  "next_id": 2323,
   "reminders": [
     {
       "id": "1",
