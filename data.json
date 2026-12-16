@@ -18602,6 +18602,15 @@
       "day": 1,
       "content": "AQUAMARINE PROGRESSⅡ",
       "color": "#3b82f6"
+    },
+    {
+      "id": "2320",
+      "year": 2027,
+      "month": 1,
+      "staff": "サイバーセキュリティー",
+      "day": 25,
+      "content": "MIDNIGHT DREAM",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -18628,7 +18637,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2320,
+  "next_id": 2321,
   "reminders": [
     {
       "id": "1",
