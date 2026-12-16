@@ -18656,6 +18656,15 @@
       "day": 15,
       "content": "SUNSHINE ACE",
       "color": "#3b82f6"
+    },
+    {
+      "id": "2326",
+      "year": 2027,
+      "month": 2,
+      "staff": "サイバーセキュリティー",
+      "day": 15,
+      "content": "ONE TRUST",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -18682,7 +18691,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2326,
+  "next_id": 2327,
   "reminders": [
     {
       "id": "1",
