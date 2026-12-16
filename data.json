@@ -18503,6 +18503,15 @@
       "day": 4,
       "content": "SS415 竣工",
       "color": "#3b82f6"
+    },
+    {
+      "id": "2309",
+      "year": 2027,
+      "month": 1,
+      "staff": "常石標準搭載",
+      "day": 20,
+      "content": "SC461 竣工",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -18529,7 +18538,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2309,
+  "next_id": 2310,
   "reminders": [
     {
       "id": "1",
