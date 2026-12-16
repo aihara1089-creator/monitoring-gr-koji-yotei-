@@ -18494,6 +18494,15 @@
       "day": 25,
       "content": "午後休",
       "color": "#fca5a5"
+    },
+    {
+      "id": "2308",
+      "year": 2027,
+      "month": 1,
+      "staff": "常石標準搭載",
+      "day": 4,
+      "content": "SS415 竣工",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -18520,7 +18529,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2308,
+  "next_id": 2309,
   "reminders": [
     {
       "id": "1",
