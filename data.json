@@ -18584,6 +18584,15 @@
       "day": 28,
       "content": "年休",
       "color": "#fca5a5"
+    },
+    {
+      "id": "2318",
+      "year": 2027,
+      "month": 1,
+      "staff": "サイバーセキュリティー",
+      "day": 12,
+      "content": "TOM PRICE",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -18610,7 +18619,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2318,
+  "next_id": 2319,
   "reminders": [
     {
       "id": "1",
