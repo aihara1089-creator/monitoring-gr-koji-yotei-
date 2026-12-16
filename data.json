@@ -18647,6 +18647,15 @@
       "day": 10,
       "content": "ONE CONTRIBUTION",
       "color": "#3b82f6"
+    },
+    {
+      "id": "2325",
+      "year": 2027,
+      "month": 2,
+      "staff": "サイバーセキュリティー",
+      "day": 15,
+      "content": "SUNSHINE ACE",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -18673,7 +18682,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2325,
+  "next_id": 2326,
   "reminders": [
     {
       "id": "1",
