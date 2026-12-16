@@ -18611,6 +18611,15 @@
       "day": 25,
       "content": "MIDNIGHT DREAM",
       "color": "#3b82f6"
+    },
+    {
+      "id": "2321",
+      "year": 2027,
+      "month": 2,
+      "staff": "サイバーセキュリティー",
+      "day": 1,
+      "content": "ASIAN PROGRESS VI",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -18637,7 +18646,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2321,
+  "next_id": 2322,
   "reminders": [
     {
       "id": "1",
