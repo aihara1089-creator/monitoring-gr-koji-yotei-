@@ -18665,6 +18665,15 @@
       "day": 15,
       "content": "ONE TRUST",
       "color": "#3b82f6"
+    },
+    {
+      "id": "2327",
+      "year": 2027,
+      "month": 2,
+      "staff": "サイバーセキュリティー",
+      "day": 20,
+      "content": "PHOENIX JAMNAGAR",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -18691,7 +18700,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2327,
+  "next_id": 2328,
   "reminders": [
     {
       "id": "1",
