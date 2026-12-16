@@ -18566,6 +18566,15 @@
       "day": 5,
       "content": "HO2580",
       "color": "#8b5cf6"
+    },
+    {
+      "id": "2316",
+      "year": 2027,
+      "month": 1,
+      "staff": "川北",
+      "day": 8,
+      "content": "KHI 坂出 1771　CERULEAN NEXUS\nテレグラフエージェント\n1/8以降FT？  MOLMAT,MOLTTと調整。\nサイバー導入\n1/18～ガストライアル　そのまま竣工\n未受注。　RURI WAVEでMSRへ発注\nDL：JRCS（造船所指示で改造済み）",
+      "color": "#8b5cf6"
     }
   ],
   "staff": [
@@ -18592,7 +18601,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2316,
+  "next_id": 2317,
   "reminders": [
     {
       "id": "1",
