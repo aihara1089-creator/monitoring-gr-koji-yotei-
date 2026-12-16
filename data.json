@@ -18638,6 +18638,15 @@
       "day": 1,
       "content": "GENUINE ACE",
       "color": "#3b82f6"
+    },
+    {
+      "id": "2324",
+      "year": 2027,
+      "month": 2,
+      "staff": "サイバーセキュリティー",
+      "day": 10,
+      "content": "ONE CONTRIBUTION",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -18664,7 +18673,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2324,
+  "next_id": 2325,
   "reminders": [
     {
       "id": "1",
