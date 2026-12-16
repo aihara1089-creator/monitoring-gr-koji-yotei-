@@ -18629,6 +18629,15 @@
       "day": 1,
       "content": "ONYX ACE",
       "color": "#3b82f6"
+    },
+    {
+      "id": "2323",
+      "year": 2027,
+      "month": 2,
+      "staff": "サイバーセキュリティー",
+      "day": 1,
+      "content": "GENUINE ACE",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -18655,7 +18664,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2323,
+  "next_id": 2324,
   "reminders": [
     {
       "id": "1",
