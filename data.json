@@ -18485,6 +18485,15 @@
       "day": 16,
       "content": "seawiseSLA 15～",
       "color": "#bfdbfe"
+    },
+    {
+      "id": "2307",
+      "year": 2026,
+      "month": 12,
+      "staff": "福島",
+      "day": 25,
+      "content": "午後休",
+      "color": "#ec4899"
     }
   ],
   "staff": [
@@ -18511,7 +18520,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2307,
+  "next_id": 2308,
   "reminders": [
     {
       "id": "1",
