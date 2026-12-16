@@ -18683,6 +18683,15 @@
       "day": 25,
       "content": "CRYSTAL ACE",
       "color": "#3b82f6"
+    },
+    {
+      "id": "2329",
+      "year": 2027,
+      "month": 3,
+      "staff": "サイバーセキュリティー",
+      "day": 1,
+      "content": "AZUL BRISA",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -18709,7 +18718,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2329,
+  "next_id": 2330,
   "reminders": [
     {
       "id": "1",
