@@ -18737,6 +18737,15 @@
       "day": 24,
       "content": "年休",
       "color": "#fca5a5"
+    },
+    {
+      "id": "2336",
+      "year": 2027,
+      "month": 2,
+      "staff": "seawise船",
+      "day": 19,
+      "content": "大島S11142竣工",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -18763,7 +18772,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2336,
+  "next_id": 2337,
   "reminders": [
     {
       "id": "1",
