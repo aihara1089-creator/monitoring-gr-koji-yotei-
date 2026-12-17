@@ -18719,6 +18719,15 @@
       "day": 28,
       "content": "在宅",
       "color": "#fdba74"
+    },
+    {
+      "id": "2334",
+      "year": 2026,
+      "month": 12,
+      "staff": "石井",
+      "day": 17,
+      "content": "在宅",
+      "color": "#fdba74"
     }
   ],
   "staff": [
@@ -18745,7 +18754,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2334,
+  "next_id": 2335,
   "reminders": [
     {
       "id": "1",
