@@ -18692,6 +18692,15 @@
       "day": 25,
       "content": "TOWA TECHNO\nS11187の荷物を台場へ返送してもらう　（香焼H棟倉庫保管中）",
       "color": "#bfdbfe"
+    },
+    {
+      "id": "2331",
+      "year": 2026,
+      "month": 12,
+      "staff": "水梨",
+      "day": 21,
+      "content": "在宅",
+      "color": "#fdba74"
     }
   ],
   "staff": [
@@ -18718,7 +18727,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2331,
+  "next_id": 2332,
   "reminders": [
     {
       "id": "1",
