@@ -18755,6 +18755,15 @@
       "day": 5,
       "content": "大島S11188竣工",
       "color": "#3b82f6"
+    },
+    {
+      "id": "2338",
+      "year": 2027,
+      "month": 2,
+      "staff": "seawise船",
+      "day": 9,
+      "content": "JMU 津5313　瑞穂",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -18781,7 +18790,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2338,
+  "next_id": 2339,
   "reminders": [
     {
       "id": "1",
