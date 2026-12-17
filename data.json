@@ -18701,6 +18701,15 @@
       "day": 21,
       "content": "在宅",
       "color": "#fdba74"
+    },
+    {
+      "id": "2332",
+      "year": 2026,
+      "month": 12,
+      "staff": "水梨",
+      "day": 23,
+      "content": "在宅",
+      "color": "#fdba74"
     }
   ],
   "staff": [
@@ -18727,7 +18736,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2332,
+  "next_id": 2333,
   "reminders": [
     {
       "id": "1",
