@@ -18827,6 +18827,15 @@
       "day": 21,
       "content": "sDRS2打合せ(MSR) 時間調整中",
       "color": "#14b8a6"
+    },
+    {
+      "id": "2347",
+      "year": 2027,
+      "month": 4,
+      "staff": "MSR森",
+      "day": 12,
+      "content": "新来島サノヤス造船S-1422　　JADE QUEEN\n竣工4/21\nVDR：古野　D/L BEMAC\nUPS・HUB納品期限　26/12/25",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -18853,7 +18862,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2347,
+  "next_id": 2348,
   "reminders": [
     {
       "id": "1",
