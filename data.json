@@ -18791,6 +18791,15 @@
       "day": 29,
       "content": "年休",
       "color": "#fca5a5"
+    },
+    {
+      "id": "2342",
+      "year": 2027,
+      "month": 1,
+      "staff": "野村",
+      "day": 22,
+      "content": "東北電技/塩釜\n1/22　午後",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -18817,7 +18826,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2342,
+  "next_id": 2343,
   "reminders": [
     {
       "id": "1",
