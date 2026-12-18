@@ -18809,6 +18809,15 @@
       "day": 14,
       "content": "1月中旬ごろ\nMSR長谷川さん　対応方針の報告\nFT・CF価格、次期FT、体制、在庫数",
       "color": "#bfdbfe"
+    },
+    {
+      "id": "2344",
+      "year": 2026,
+      "month": 12,
+      "staff": "井手",
+      "day": 28,
+      "content": "在宅（岡山）",
+      "color": "#fdba74"
     }
   ],
   "staff": [
@@ -18835,7 +18844,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2344,
+  "next_id": 2345,
   "reminders": [
     {
       "id": "1",
