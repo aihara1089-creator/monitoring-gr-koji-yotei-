@@ -18818,6 +18818,15 @@
       "day": 28,
       "content": "在宅（岡山）",
       "color": "#fdba74"
+    },
+    {
+      "id": "2345",
+      "year": 2026,
+      "month": 12,
+      "staff": "井手",
+      "day": 29,
+      "content": "在宅（岡山）",
+      "color": "#fdba74"
     }
   ],
   "staff": [
@@ -18844,7 +18853,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2345,
+  "next_id": 2346,
   "reminders": [
     {
       "id": "1",
