@@ -18782,6 +18782,15 @@
       "day": 18,
       "content": "AM在宅",
       "color": "#fdba74"
+    },
+    {
+      "id": "2341",
+      "year": 2026,
+      "month": 12,
+      "staff": "川北",
+      "day": 29,
+      "content": "年休",
+      "color": "#fca5a5"
     }
   ],
   "staff": [
@@ -18808,7 +18817,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2341,
+  "next_id": 2342,
   "reminders": [
     {
       "id": "1",
