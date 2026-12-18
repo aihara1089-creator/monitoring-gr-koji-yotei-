@@ -18836,6 +18836,33 @@
       "day": 12,
       "content": "新来島サノヤス造船S-1422　　JADE QUEEN\n竣工4/21\nVDR：古野　D/L BEMAC\nUPS・HUB納品期限　26/12/25",
       "color": "#3b82f6"
+    },
+    {
+      "id": "2348",
+      "year": 2027,
+      "month": 4,
+      "staff": "MSR森",
+      "day": 13,
+      "content": "新来島サノヤス造船S-1422　　JADE QUEEN\n竣工4/21\nVDR：古野　D/L BEMAC\nUPS・HUB納品期限　26/12/25",
+      "color": "#3b82f6"
+    },
+    {
+      "id": "2349",
+      "year": 2027,
+      "month": 4,
+      "staff": "MSR森",
+      "day": 14,
+      "content": "新来島サノヤス造船S-1422　　JADE QUEEN\n竣工4/21\nVDR：古野　D/L BEMAC\nUPS・HUB納品期限　26/12/25",
+      "color": "#3b82f6"
+    },
+    {
+      "id": "2350",
+      "year": 2027,
+      "month": 4,
+      "staff": "MSR森",
+      "day": 15,
+      "content": "新来島サノヤス造船S-1422　　JADE QUEEN\n竣工4/21\nVDR：古野　D/L BEMAC\nUPS・HUB納品期限　26/12/25",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -18862,7 +18889,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2348,
+  "next_id": 2351,
   "reminders": [
     {
       "id": "1",
