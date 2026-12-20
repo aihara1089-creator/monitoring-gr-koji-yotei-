@@ -18872,6 +18872,15 @@
       "day": 21,
       "content": "客先直行、出社",
       "color": "#3b82f6"
+    },
+    {
+      "id": "2352",
+      "year": 2026,
+      "month": 12,
+      "staff": "常石標準搭載",
+      "day": 25,
+      "content": "SS415 D/L確認",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -18898,7 +18907,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2352,
+  "next_id": 2353,
   "reminders": [
     {
       "id": "1",
