@@ -18926,6 +18926,24 @@
       "staff": "井手",
       "content": "在宅（岡山）",
       "color": "#fdba74"
+    },
+    {
+      "id": "2367",
+      "year": 2026,
+      "month": 12,
+      "day": 21,
+      "staff": "相原",
+      "content": "アドテック来社",
+      "color": "#3b82f6"
+    },
+    {
+      "id": "2368",
+      "year": 2026,
+      "month": 12,
+      "day": 22,
+      "staff": "相原",
+      "content": "アドテック来社",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -18952,7 +18970,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2367,
+  "next_id": 2369,
   "reminders": [
     {
       "id": "1",
