@@ -18917,6 +18917,15 @@
       "day": 29,
       "content": "KHI1771竣工予定日",
       "color": "#8b5cf6"
+    },
+    {
+      "id": "2360",
+      "year": 2027,
+      "month": 1,
+      "staff": "相原",
+      "day": 15,
+      "content": "ウエルストーン来社",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -18943,7 +18952,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2360,
+  "next_id": 2361,
   "reminders": [
     {
       "id": "1",
