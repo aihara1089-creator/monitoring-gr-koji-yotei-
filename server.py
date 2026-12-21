@@ -224,11 +224,102 @@ def _gh_push(data: dict):
 # -------------------------------------------------------
 # データロード/セーブ
 # -------------------------------------------------------
+JST = timezone(timedelta(hours=9))
+DEFAULT_COLOR = "#3b82f6"
+_REMINDER_MIGRATED = False  # 起動時にリマインドを移行したら True（保存・push のトリガー）
+
+def _sch_date(s: dict) -> date:
+    return date(int(s["year"]), int(s["month"]), int(s["day"]))
+
+def _span_key(s: dict):
+    return (s.get("staff"), s.get("content"), s.get("color") or DEFAULT_COLOR)
+
+def _build_span_index(d: dict) -> dict:
+    """(担当者, 内容, 色) -> {日付: [予定,...]}。画面の「連続バー」判定に使う"""
+    idx = {}
+    for s in d.get("schedules", []):
+        try:
+            dt = _sch_date(s)
+        except Exception:
+            continue
+        idx.setdefault(_span_key(s), {}).setdefault(dt, []).append(s)
+    return idx
+
+def _span_members(idx: dict, sch: dict) -> list:
+    """sch と同一担当者・同一内容・同一色で日付が連続する予定（=画面上の1本のバー）を日付順で返す。
+    月をまたいでも辿る。複数日にまたがる予定を「1件の予定」として扱うために使う"""
+    days = idx.get(_span_key(sch), {})
+    try:
+        dt = _sch_date(sch)
+    except Exception:
+        return [sch]
+    if dt not in days:
+        return [sch]
+    one = timedelta(days=1)
+    a = b = dt
+    while (a - one) in days:
+        a -= one
+    while (b + one) in days:
+        b += one
+    out, cur = [], a
+    while cur <= b:
+        out.extend(days[cur])
+        cur += one
+    return out
+
+def _migrate_reminders(d: dict) -> bool:
+    """旧データの移行（一度だけ）。
+    1) enabled が無いリマインドに enabled を付ける
+       （移行時点で既に終了した予定は、従来どおり通知対象外=オフにする。これから先の予定はオン）
+    2) 同じ予定（連続バー）に重複して付いているリマインドを1件にまとめる
+    """
+    global _REMINDER_MIGRATED
+    rems = d.get("reminders") or []
+    if not rems or all("enabled" in r for r in rems):
+        return False
+    today = datetime.now(JST).date()
+    by_id = {s["id"]: s for s in d.get("schedules", [])}
+    idx = _build_span_index(d)
+    groups, order = {}, []
+    for r in rems:
+        sch = by_id.get(r.get("schedule_id"))
+        if sch:
+            mem = _span_members(idx, sch)
+            start, end = _sch_date(mem[0]), _sch_date(mem[-1])
+            gk = (sch.get("staff"), sch.get("content"), sch.get("color") or DEFAULT_COLOR, start)
+            if "enabled" not in r:
+                r["enabled"] = end >= today
+        else:
+            gk = ("orphan", r.get("id"))
+            r.setdefault("enabled", False)
+        if gk not in groups:
+            groups[gk] = []
+            order.append(gk)
+        groups[gk].append(r)
+    merged = []
+    for gk in order:
+        rs = groups[gk]
+        base = rs[0]
+        if len(rs) > 1:
+            base["remind_days_before"] = max(x.get("remind_days_before", 0) for x in rs)
+            notes = []
+            for x in rs:
+                n = (x.get("note") or "").strip()
+                if n and n not in notes:
+                    notes.append(n)
+            base["note"] = " / ".join(notes)
+            base["enabled"] = any(x["enabled"] for x in rs)
+        merged.append(base)
+    d["reminders"] = merged
+    _REMINDER_MIGRATED = True
+    return True
+
 def _ensure_fields(d: dict) -> dict:
     """必須フィールドが欠けていれば補完する"""
     if "reminders" not in d:
         d["reminders"] = []
         d["reminder_next_id"] = 1
+    _migrate_reminders(d)
     # 新造船データ（機密）は公開リポジトリの data.json には入れない。
     # 非公開リポジトリ + パスワード保護の別ストアで管理する（下の「新造船」節を参照）。
     d.pop("vessels", None)
@@ -303,6 +394,14 @@ def save_data(data: dict):
     t = threading.Thread(target=_gh_push, args=(data,), daemon=False)
     t.start()
 
+# リマインドの移行（enabled 付与・重複統合）をした場合は、起動時に1度だけ保存してGitHubへも反映する
+if _REMINDER_MIGRATED:
+    try:
+        save_data(load_data())
+        print("[startup] Reminders migrated and saved")
+    except Exception as _e:
+        print(f"[startup] Reminder migration save failed: {_e}")
+
 # -------------------------------------------------------
 # モデル
 # -------------------------------------------------------
@@ -336,6 +435,7 @@ class ReminderCreate(BaseModel):
 class ReminderUpdate(BaseModel):
     remind_days_before: Optional[int] = None
     note: Optional[str] = None
+    enabled: Optional[bool] = None   # 手動でオン/オフ
 
 # -------------------------------------------------------
 # スケジュールAPI
@@ -452,6 +552,17 @@ async def delete_schedule(schedule_id: str):
     async with _DATA_LOCK:
         data = load_data()
         original = len(data["schedules"])
+        # 削除する日にリマインドが付いている場合は、同じ期間（連続バー）の残りの日へ付け替える。
+        # 期間の途中/端の日を消してもリマインドが消えないようにする（残りが無ければリマインドも削除）
+        victim = next((s for s in data["schedules"] if s["id"] == schedule_id), None)
+        if victim and any(r["schedule_id"] == schedule_id for r in data.get("reminders", [])):
+            others = [m for m in _span_members(_build_span_index(data), victim) if m["id"] != schedule_id]
+            if others:
+                for r in data["reminders"]:
+                    if r["schedule_id"] == schedule_id:
+                        r["schedule_id"] = others[0]["id"]
+            else:
+                data["reminders"] = [r for r in data["reminders"] if r["schedule_id"] != schedule_id]
         data["schedules"] = [s for s in data["schedules"] if s["id"] != schedule_id]
         if len(data["schedules"]) == original:
             raise HTTPException(status_code=404, detail="Not found")
@@ -499,44 +610,61 @@ async def reorder_staff(item: StaffOrder):
 # -------------------------------------------------------
 @app.get("/api/reminders")
 def get_reminders():
+    """リマインド一覧。日をまたぐ予定（連続バー）は1件として扱い、開始日を基準に通知する。
+    通知は「開始日の N 日前」から、オフにするまで出続ける（予定が終わっても自動では消えない）。"""
     data = load_data()
-    reminders = data.get("reminders", [])
-    # 今日基準で「あと何日」を計算して付与
-    today = date.today()
+    today = datetime.now(JST).date()
+    by_id = {s["id"]: s for s in data["schedules"]}
+    idx = _build_span_index(data)
     result = []
-    for r in reminders:
-        # 対象スケジュールの日付を探す
-        sch = next((s for s in data["schedules"] if s["id"] == r["schedule_id"]), None)
+    for r in data.get("reminders", []):
+        sch = by_id.get(r["schedule_id"])
         if not sch:
             continue  # スケジュール削除済みはスキップ
-        sch_date = date(sch["year"], sch["month"], sch["day"])
-        remind_date = sch_date - __import__('datetime').timedelta(days=r["remind_days_before"])
+        members = _span_members(idx, sch)
+        start, end = _sch_date(members[0]), _sch_date(members[-1])
+        remind_date = start - timedelta(days=r["remind_days_before"])
+        enabled = r.get("enabled", True)
         days_until_remind = (remind_date - today).days
-        days_until_event = (sch_date - today).days
         result.append({
             **r,
-            "schedule": sch,
+            "enabled": enabled,
+            "schedule": members[0],                      # 期間の先頭日の予定（表示用）
+            "schedule_ids": [m["id"] for m in members],  # この期間に含まれる全予定ID
+            "start_date": start.isoformat(),
+            "end_date": end.isoformat(),
             "remind_date": remind_date.isoformat(),
             "days_until_remind": days_until_remind,
-            "days_until_event": days_until_event,
-            "is_due": days_until_remind <= 0 <= days_until_event,  # 通知タイミング内
-            "is_past": days_until_event < 0,
+            "days_until_event": (start - today).days,    # 開始日まで
+            "days_until_end": (end - today).days,        # 終了日まで
+            "is_due": enabled and days_until_remind <= 0,  # 通知中（終了後もオフにするまで継続）
+            "is_past": (end - today).days < 0,
         })
     return {"reminders": result}
 
 @app.post("/api/reminders")
 async def create_reminder(item: ReminderCreate):
+    """リマインド設定。同じ予定（連続バー）に既にあれば新規作成せず、それを更新する（1予定=1リマインド）"""
     async with _DATA_LOCK:
         data = load_data()
         sch = next((s for s in data["schedules"] if s["id"] == item.schedule_id), None)
         if not sch:
             raise HTTPException(status_code=404, detail="スケジュールが見つかりません")
+        ids = {m["id"] for m in _span_members(_build_span_index(data), sch)}
+        existing = next((r for r in data.get("reminders", []) if r["schedule_id"] in ids), None)
+        if existing:
+            existing["remind_days_before"] = item.remind_days_before
+            existing["note"] = item.note or ""
+            existing["enabled"] = True
+            save_data(data)
+            return existing
         new_id = str(data.get("reminder_next_id", 1))
         reminder = {
             "id": new_id,
             "schedule_id": item.schedule_id,
             "remind_days_before": item.remind_days_before,
             "note": item.note or "",
+            "enabled": True,
             "created_at": datetime.now().isoformat()
         }
         data.setdefault("reminders", []).append(reminder)
@@ -554,6 +682,8 @@ async def update_reminder(reminder_id: str, item: ReminderUpdate):
                     r["remind_days_before"] = item.remind_days_before
                 if item.note is not None:
                     r["note"] = item.note
+                if item.enabled is not None:
+                    r["enabled"] = item.enabled
                 save_data(data)
                 return r
     raise HTTPException(status_code=404, detail="Not found")
