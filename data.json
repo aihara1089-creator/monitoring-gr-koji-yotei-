@@ -18872,6 +18872,15 @@
       "day": 25,
       "content": "SS415 D/L確認",
       "color": "#3b82f6"
+    },
+    {
+      "id": "2353",
+      "year": 2026,
+      "month": 12,
+      "staff": "定免",
+      "day": 21,
+      "content": "在宅",
+      "color": "#fdba74"
     }
   ],
   "staff": [
@@ -18898,7 +18907,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2353,
+  "next_id": 2354,
   "reminders": [
     {
       "id": "1",
