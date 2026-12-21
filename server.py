@@ -547,27 +547,153 @@ async def update_schedule(schedule_id: str, item: ScheduleUpdate):
                 return s
     raise HTTPException(status_code=404, detail="Not found")
 
+def _remove_schedule(data: dict, schedule_id: str):
+    """予定を1件削除する（リマインドの付け替え/削除込み）。
+    戻り値: (削除した予定 or None, 削除されたリマインドのリスト)
+    削除する日にリマインドが付いている場合は、同じ期間（連続バー）の残りの日へ付け替える。
+    期間の途中/端の日を消してもリマインドが消えないようにする（残りが無ければリマインドも削除）"""
+    victim = next((s for s in data["schedules"] if s["id"] == schedule_id), None)
+    if victim is None:
+        return None, []
+    removed_rem = []
+    if any(r["schedule_id"] == schedule_id for r in data.get("reminders", [])):
+        others = [m for m in _span_members(_build_span_index(data), victim) if m["id"] != schedule_id]
+        if others:
+            for r in data["reminders"]:
+                if r["schedule_id"] == schedule_id:
+                    r["schedule_id"] = others[0]["id"]
+        else:
+            removed_rem = [dict(r) for r in data["reminders"] if r["schedule_id"] == schedule_id]
+            data["reminders"] = [r for r in data["reminders"] if r["schedule_id"] != schedule_id]
+    data["schedules"] = [s for s in data["schedules"] if s["id"] != schedule_id]
+    return victim, removed_rem
+
 @app.delete("/api/schedule/{schedule_id}")
 async def delete_schedule(schedule_id: str):
     async with _DATA_LOCK:
         data = load_data()
-        original = len(data["schedules"])
-        # 削除する日にリマインドが付いている場合は、同じ期間（連続バー）の残りの日へ付け替える。
-        # 期間の途中/端の日を消してもリマインドが消えないようにする（残りが無ければリマインドも削除）
-        victim = next((s for s in data["schedules"] if s["id"] == schedule_id), None)
-        if victim and any(r["schedule_id"] == schedule_id for r in data.get("reminders", [])):
-            others = [m for m in _span_members(_build_span_index(data), victim) if m["id"] != schedule_id]
-            if others:
-                for r in data["reminders"]:
-                    if r["schedule_id"] == schedule_id:
-                        r["schedule_id"] = others[0]["id"]
-            else:
-                data["reminders"] = [r for r in data["reminders"] if r["schedule_id"] != schedule_id]
-        data["schedules"] = [s for s in data["schedules"] if s["id"] != schedule_id]
-        if len(data["schedules"]) == original:
+        victim, _ = _remove_schedule(data, schedule_id)
+        if victim is None:
             raise HTTPException(status_code=404, detail="Not found")
         save_data(data)
     return {"ok": True}
+
+# -------------------------------------------------------
+# 一括操作API（元に戻す/やり直し・ドラッグ操作・複製用）
+#   ops を順に適用して 1 回だけ保存（= GitHub への push も 1 回）。
+#   1 件でも失敗したら何も保存しない。逆操作(inverse)を返すので、それをもう一度
+#   このAPIに渡せば「元に戻す」になり、その結果の inverse が「やり直し」になる。
+# -------------------------------------------------------
+class BatchOp(BaseModel):
+    op: str                              # create | update | delete
+    id: Optional[str] = None             # update / delete 対象、create 時は復元用に ID 指定可
+    entry: Optional[dict] = None         # create 用
+    fields: Optional[dict] = None        # update 用
+
+class BatchRequest(BaseModel):
+    ops: List[BatchOp]
+    reminders: Optional[List[dict]] = None   # 復元するリマインド（元に戻す時のみ）
+
+_SCH_KEYS = ("year", "month", "staff", "day", "content", "color")
+_BATCH_MAX_OPS = 1000
+
+def _valid_ymd(y, m, d) -> bool:
+    try:
+        date(int(y), int(m), int(d))
+        return True
+    except Exception:
+        return False
+
+@app.post("/api/schedule/batch")
+async def schedule_batch(req: BatchRequest):
+    if len(req.ops) > _BATCH_MAX_OPS:
+        raise HTTPException(status_code=400, detail=f"一度に処理できるのは{_BATCH_MAX_OPS}件までです")
+    async with _DATA_LOCK:
+        data = load_data()
+        inverse_ops: list = []
+        removed_rem: list = []
+        created: list = []
+        months: list = []
+
+        def touch(y, m):
+            ym = [int(y), int(m)]
+            if ym not in months:
+                months.append(ym)
+
+        def find(sid):
+            return next((s for s in data["schedules"] if s["id"] == sid), None)
+
+        for op in req.ops:
+            if op.op == "create":
+                e = op.entry or {}
+                try:
+                    rec = {
+                        "year": int(e["year"]), "month": int(e["month"]), "day": int(e["day"]),
+                        "staff": str(e["staff"]), "content": str(e["content"]),
+                        "color": e.get("color") or DEFAULT_COLOR,
+                    }
+                except Exception:
+                    raise HTTPException(status_code=400, detail="予定データが不正です")
+                if not rec["staff"] or not _valid_ymd(rec["year"], rec["month"], rec["day"]):
+                    raise HTTPException(status_code=400, detail="日付または担当者が不正です")
+                want_id = op.id or e.get("id")
+                if want_id:
+                    want_id = str(want_id)
+                    if find(want_id):
+                        raise HTTPException(status_code=409, detail="同じIDの予定が既に存在します")
+                    new_id = want_id
+                else:
+                    new_id = str(data.get("next_id", 1))
+                rec = {"id": new_id, **rec}
+                data["schedules"].append(rec)
+                if new_id.isdigit():
+                    data["next_id"] = max(int(data.get("next_id", 1)), int(new_id) + 1)
+                inverse_ops.insert(0, {"op": "delete", "id": new_id})
+                created.append(rec)
+                touch(rec["year"], rec["month"])
+
+            elif op.op == "update":
+                s = find(op.id or "")
+                if s is None:
+                    raise HTTPException(status_code=409, detail="対象の予定が見つかりません（他の操作で変更された可能性があります）")
+                fields = {k: v for k, v in (op.fields or {}).items() if k in _SCH_KEYS and v is not None}
+                prev = {k: (s.get(k) or (DEFAULT_COLOR if k == "color" else s.get(k))) for k in fields}
+                ny = int(fields.get("year", s["year"])); nm = int(fields.get("month", s["month"])); nd = int(fields.get("day", s["day"]))
+                if not _valid_ymd(ny, nm, nd):
+                    raise HTTPException(status_code=400, detail="日付が不正です")
+                touch(s["year"], s["month"])
+                for k, v in fields.items():
+                    s[k] = int(v) if k in ("year", "month", "day") else v
+                touch(s["year"], s["month"])
+                inverse_ops.insert(0, {"op": "update", "id": s["id"], "fields": prev})
+
+            elif op.op == "delete":
+                victim, rem = _remove_schedule(data, op.id or "")
+                if victim is None:
+                    raise HTTPException(status_code=409, detail="対象の予定が見つかりません（他の操作で変更された可能性があります）")
+                removed_rem.extend(rem)
+                snap = {k: victim.get(k) for k in ("id",) + _SCH_KEYS}
+                snap["color"] = snap.get("color") or DEFAULT_COLOR
+                inverse_ops.insert(0, {"op": "create", "id": victim["id"], "entry": snap})
+                touch(victim["year"], victim["month"])
+            else:
+                raise HTTPException(status_code=400, detail=f"不明な操作です: {op.op}")
+
+        # 元に戻す時: 削除と一緒に消えたリマインドを復元
+        for r in (req.reminders or []):
+            rid = str(r.get("id", ""))
+            if not rid or any(x["id"] == rid for x in data.get("reminders", [])):
+                continue
+            if not find(str(r.get("schedule_id", ""))):
+                continue
+            data.setdefault("reminders", []).append(r)
+            if rid.isdigit():
+                data["reminder_next_id"] = max(int(data.get("reminder_next_id", 1)), int(rid) + 1)
+
+        if req.ops or req.reminders:
+            save_data(data)
+    return {"ok": True, "created": created, "months": months,
+            "inverse": {"ops": inverse_ops, "reminders": removed_rem}}
 
 # -------------------------------------------------------
 # 担当者API
