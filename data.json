@@ -18908,6 +18908,15 @@
       "day": 29,
       "content": "在宅",
       "color": "#fdba74"
+    },
+    {
+      "id": "2359",
+      "year": 2027,
+      "month": 1,
+      "staff": "MOL/MOLDB",
+      "day": 29,
+      "content": "KHI1771竣工予定日",
+      "color": "#8b5cf6"
     }
   ],
   "staff": [
@@ -18934,7 +18943,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2359,
+  "next_id": 2360,
   "reminders": [
     {
       "id": "1",
