@@ -158,6 +158,7 @@
     /* 薄い色のバーは文字色を暗く */
     .span-bar.bar-light { color: #1e293b !important; }
     .span-bar.bar-light .remind-dot { background: #1e293b; }
+    .span-bar.bar-start .remind-dot { visibility: hidden; }  /* 実際の●は overlayBarLabels が描く */
     /* バーセルはクリック可能だがaddボタンは非表示 */
     td.day-cell.has-bar { padding: 2px 0; }
     td.day-cell.bar-cont { cursor: pointer; }  /* 中間・終端でもバー下の空き部分から追加可能 */
@@ -391,6 +392,15 @@
     .remind-list-item .ri-days { font-weight: 700; color: #d97706; font-size: 13px; white-space: nowrap; }
     .remind-list-item .ri-del { background: none; border: none; color: #ef4444; cursor: pointer; font-size: 16px; padding: 0 2px; opacity: 0.6; }
     .remind-list-item .ri-del:hover { opacity: 1; }
+    .remind-list-item.off { opacity: .55; background: #f8fafc; }
+    .remind-sw { position: relative; display: inline-block; width: 34px; height: 18px; flex-shrink: 0; cursor: pointer; }
+    .remind-sw input { opacity: 0; width: 0; height: 0; position: absolute; }
+    .remind-sw .sw-track { position: absolute; inset: 0; background: #cbd5e1; border-radius: 18px; transition: background .15s; }
+    .remind-sw .sw-track::after { content: ''; position: absolute; width: 14px; height: 14px; left: 2px; top: 2px; background: #fff; border-radius: 50%; transition: transform .15s; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+    .remind-sw input:checked + .sw-track { background: #d97706; }
+    .remind-sw input:checked + .sw-track::after { transform: translateX(16px); }
+    .remind-banner-item .rb-off { margin-left: auto; background: none; border: 1px solid #d97706; color: #92400e; border-radius: 10px; font-size: 10px; padding: 0 6px; cursor: pointer; white-space: nowrap; }
+    .remind-banner-item .rb-off:hover { background: #fde68a; }
     .remind-add-row { display: flex; gap: 6px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
     .remind-add-row select, .remind-add-row input { padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; font-size: 12px; font-family: inherit; }
     .remind-add-row input[type=number] { width: 70px; }
@@ -889,6 +899,14 @@ const API = {
     if (!r.ok) throw new Error(await r.text());
     return r.json();
   },
+  async updateReminder(id, data) {
+    const r = await fetch(`/api/reminders/${id}`, {
+      method: 'PUT', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify(data)
+    });
+    if (!r.ok) throw new Error(await r.text());
+    return r.json();
+  },
   async deleteReminder(id) {
     const r = await fetch(`/api/reminders/${id}`, { method: 'DELETE' });
     return r.json();
@@ -1264,11 +1282,11 @@ function renderTable() {
           const lightCls  = sp.lightColor ? 'bar-light' : '';
           const textColor = sp.lightColor ? 'color:#1e293b;' : '';
           const title     = sp.content.replace(/"/g, '&quot;');
-          const hasRemind = remindMap && remindMap[sp.id];
+          const hasRemind = remindMap && (sp.groupIds || []).some(g => remindMap[g.id]);
           const remindDot = hasRemind ? '<span class="remind-dot" title="リマインド設定済み"></span>' : '';
           const labelText = sp.pos === 'solo'
             ? `${remindDot}${escHtml(sp.content.substring(0, 14))}${sp.content.length > 14 ? '…' : ''}`
-            : '';
+            : (sp.pos === 'start' ? remindDot : '');
           // groupIds を JSON 文字列として data 属性に埋め込む（シングルクォートをエスケープ）
           const groupIdsAttr = JSON.stringify(sp.groupIds).replace(/'/g, '&#39;');
           const spContentAttr = sp.content.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -2379,19 +2397,40 @@ function showToast(msg, type = 'success') {
 
 // ===== リマインド機能 =====
 
+let remindersCache = [];
+
+// 「YYYY-MM-DD」→「Y/M/D」
+function remindFmt(iso) { const [y, m, d] = iso.split('-').map(Number); return `${y}/${m}/${d}`; }
+// 期間表示（1日だけなら日付のみ）
+function remindRange(r) {
+  return r.start_date === r.end_date ? remindFmt(r.start_date) : `${remindFmt(r.start_date)}〜${remindFmt(r.end_date)}`;
+}
+// 状態ラベル。日をまたぐ予定は1件として、開始日基準で判定する
+function remindLabel(r) {
+  const toStart = r.days_until_event, toEnd = r.days_until_end;
+  if (toEnd < 0) return { text: `${-toEnd}日前に終了`, cls: 'past' };
+  if (toStart > 0) return { text: toStart === 1 ? '明日' : `あと${toStart}日`, cls: toStart <= 3 ? 'soon' : '' };
+  if (toStart === 0) return { text: toEnd === 0 ? '本日' : '本日開始', cls: 'today' };
+  return { text: '実施中', cls: 'today' };
+}
+
 // 起動時・定期的にリマインドを確認してバナー表示
+// ・日をまたぐ予定は1件のリマインド（開始日の N 日前から通知）
+// ・予定が終わっても自動では消えない（オフにするか削除するまで通知）
 async function checkReminders() {
   try {
     const res = await API.getReminders();
     const reminders = res.reminders || [];
+    remindersCache = reminders;
 
-    // リマインドマップを更新（タグへの●表示用）
+    // リマインドマップを更新（タグへの●表示用）。オンのものは期間内の全日を対象にする
     remindMap = {};
     for (const r of reminders) {
-      if (!r.is_past) remindMap[r.schedule_id] = true;
+      if (!r.enabled) continue;
+      for (const id of (r.schedule_ids || [r.schedule_id])) remindMap[id] = true;
     }
 
-    // 通知すべきリマインド（is_due = true: 通知期間内）
+    // 通知すべきリマインド（is_due = オンで、通知開始日を過ぎている）
     const due = reminders.filter(r => r.is_due);
     const badge = document.getElementById('remindBadge');
     if (due.length > 0) {
@@ -2407,13 +2446,13 @@ async function checkReminders() {
     if (due.length > 0) {
       list.innerHTML = due.map(r => {
         const s = r.schedule;
-        const daysLeft = r.days_until_event;
-        const badgeCls = daysLeft === 0 ? 'today' : daysLeft <= 3 ? 'soon' : '';
-        const label = daysLeft === 0 ? '本日' : daysLeft === 1 ? '明日' : `あと${daysLeft}日`;
+        const lb = remindLabel(r);
+        const badgeCls = lb.cls === 'past' ? '' : lb.cls;
         const noteStr = r.note ? `　${escHtml(r.note)}` : '';
         return `<div class="remind-banner-item">
-          <span class="badge ${badgeCls}">${label}</span>
-          <span>${escHtml(s.staff)}：${escHtml(s.content.substring(0,30))}${s.content.length>30?'…':''}　（${s.year}/${s.month}/${s.day}）${noteStr}</span>
+          <span class="badge ${badgeCls}">${lb.text}</span>
+          <span>${escHtml(s.staff)}：${escHtml(s.content.substring(0,30))}${s.content.length>30?'…':''}　（${remindRange(r)}）${noteStr}</span>
+          <button class="rb-off" onclick="toggleRemind('${r.id}', false)" title="このリマインドをオフにする">オフ</button>
         </div>`;
       }).join('');
       banner.style.display = 'flex';
@@ -2423,6 +2462,19 @@ async function checkReminders() {
 
     renderTable(); // ●ドット再描画
   } catch(e) {}
+}
+
+// リマインドのオン/オフを手動で切り替える
+async function toggleRemind(id, enabled) {
+  try {
+    await API.updateReminder(id, { enabled });
+    showToast(enabled ? 'リマインドをオンにしました' : 'リマインドをオフにしました', 'success');
+    await checkReminders();
+    if (!document.getElementById('remindListModal').classList.contains('hidden')) await renderRemindList();
+  } catch(e) {
+    showToast('切り替えに失敗しました', 'error');
+    if (!document.getElementById('remindListModal').classList.contains('hidden')) await renderRemindList();
+  }
 }
 
 // 編集モーダルのリマインドボタンから開く
@@ -2440,8 +2492,10 @@ function openRemindSetModal(entry) {
   document.getElementById('remindSetTarget').innerHTML =
     `<strong>${escHtml(entry.staff)}</strong>　${entry.year}/${entry.month}/${entry.day}<br>
      <span style="color:var(--text-muted);">${escHtml(entry.content.substring(0,50))}${entry.content.length>50?'…':''}</span>`;
-  document.getElementById('remindDaysBefore').value = 1;
-  document.getElementById('remindNote').value = '';
+  // この予定（連続バーなら期間内のどの日でも）に既にリマインドがあれば、その内容を初期値にする（1予定=1リマインド）
+  const existing = (remindersCache || []).find(r => (r.schedule_ids || [r.schedule_id]).includes(entry.id));
+  document.getElementById('remindDaysBefore').value = existing ? existing.remind_days_before : 1;
+  document.getElementById('remindNote').value = existing ? (existing.note || '') : '';
   document.getElementById('remindSetModal').classList.remove('hidden');
 }
 
@@ -2489,22 +2543,25 @@ async function renderRemindList() {
       el.innerHTML = '<div style="color:var(--text-muted); font-size:13px; text-align:center; padding:20px;">リマインドは設定されていません</div>';
       return;
     }
-    // 期限順ソート
-    const sorted = [...reminders].sort((a,b) => a.days_until_event - b.days_until_event);
+    // オンのものを先に、その中は開始日順
+    const sorted = [...reminders].sort((a,b) =>
+      (b.enabled - a.enabled) || (a.start_date < b.start_date ? -1 : a.start_date > b.start_date ? 1 : 0));
     el.innerHTML = sorted.map(r => {
       const s = r.schedule;
-      const dLeft = r.days_until_event;
-      const isPast = r.is_past;
-      const label = isPast ? `${Math.abs(dLeft)}日前に終了` : dLeft === 0 ? '本日！' : dLeft === 1 ? '明日' : `あと${dLeft}日`;
-      const labelColor = isPast ? '#94a3b8' : r.is_due ? '#dc2626' : '#d97706';
+      const lb = remindLabel(r);
+      const labelColor = !r.enabled ? '#94a3b8' : lb.cls === 'past' ? '#94a3b8' : r.is_due ? '#dc2626' : '#d97706';
       const noteHtml = r.note ? `<div style="color:var(--text-muted); font-size:11px; margin-top:2px;">📝 ${escHtml(r.note)}</div>` : '';
-      return `<div class="remind-list-item" style="${isPast ? 'opacity:0.5;' : ''}">
+      return `<div class="remind-list-item ${r.enabled ? '' : 'off'}">
+        <label class="remind-sw" title="${r.enabled ? 'オン（クリックでオフ）' : 'オフ（クリックでオン）'}">
+          <input type="checkbox" ${r.enabled ? 'checked' : ''} onchange="toggleRemind('${r.id}', this.checked)">
+          <span class="sw-track"></span>
+        </label>
         <div class="ri-info">
-          <div style="font-weight:600; font-size:12px;">${escHtml(s.staff)}　<span style="color:var(--text-muted); font-weight:400;">${s.year}/${s.month}/${s.day}</span></div>
+          <div style="font-weight:600; font-size:12px;">${escHtml(s.staff)}　<span style="color:var(--text-muted); font-weight:400;">${remindRange(r)}</span></div>
           <div style="font-size:12px; color:var(--text-muted);">${escHtml(s.content.substring(0,40))}${s.content.length>40?'…':''}</div>
-          <div style="font-size:11px; margin-top:2px; color:var(--text-muted);">通知：${r.remind_days_before}日前（${r.remind_date}）${noteHtml}</div>
+          <div style="font-size:11px; margin-top:2px; color:var(--text-muted);">通知：開始の${r.remind_days_before}日前（${remindFmt(r.remind_date)}）${noteHtml}</div>
         </div>
-        <span class="ri-days" style="color:${labelColor};">${label}</span>
+        <span class="ri-days" style="color:${labelColor};">${r.enabled ? lb.text : 'オフ'}</span>
         <button class="ri-del" onclick="deleteRemind('${r.id}')" title="削除">🗑</button>
       </div>`;
     }).join('');
