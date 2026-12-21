@@ -19062,9 +19062,9 @@
     {
       "id": "19",
       "schedule_id": "2219",
-      "remind_days_before": 7,
+      "remind_days_before": 3,
       "note": "",
-      "enabled": false,
+      "enabled": true,
       "created_at": "2026-12-21T07:07:19.713774"
     }
   ],
