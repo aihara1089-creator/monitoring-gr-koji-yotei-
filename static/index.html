@@ -323,6 +323,21 @@
     .entry-tag[draggable="true"], .span-bar[draggable="true"] { cursor: grab; }
     .entry-tag[draggable="true"]:active, .span-bar[draggable="true"]:active { cursor: grabbing; }
 
+    /* ===== バー端のリサイズハンドル / 元に戻す / トースト操作 ===== */
+    .span-bar .rz-handle { position: absolute; top: 0; bottom: 0; width: 7px; cursor: ew-resize; z-index: 3; }
+    .span-bar .rz-handle.rz-l { left: 0; }
+    .span-bar .rz-handle.rz-r { right: 0; }
+    .span-bar:hover .rz-handle { background: rgba(0,0,0,0.22); }
+    .span-bar.bar-light:hover .rz-handle { background: rgba(0,0,0,0.15); }
+    .resize-ghost { position: absolute; z-index: 20; pointer-events: none; border: 2px dashed #2563eb; background: rgba(59,130,246,0.18); border-radius: 11px; box-sizing: border-box; }
+    .resize-ghost .rg-label { position: absolute; left: 0; bottom: 100%; margin-bottom: 3px; background: #1e293b; color: #fff; font-size: 11px; padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
+    body.resizing, body.resizing * { cursor: ew-resize !important; user-select: none; }
+    .hist-btn { padding: 4px 10px; }
+    .toast .toast-act { margin-left: 8px; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.55); color: #fff; border-radius: 6px; padding: 2px 10px; font-size: 12px; cursor: pointer; white-space: nowrap; }
+    .toast .toast-act:hover { background: rgba(255,255,255,0.32); }
+    .dup-presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    @media print { .span-bar .rz-handle { display: none; } }
+
     /* ===== 今日強調 ===== */
     th.today-col { background: #fef9c3 !important; color: #1e293b !important; }
     th.today-col .day-num, th.today-col .day-wd { color: #1e293b; opacity: 1; }
@@ -445,6 +460,8 @@
     <button class="btn btn-outline btn-icon" onclick="changeMonth(1)" title="翌月">▶</button>
   </div>
   <button class="btn btn-outline btn-sm" onclick="goToday()">今月</button>
+  <button class="btn btn-outline btn-sm hist-btn" id="undoBtn" onclick="doUndo()" disabled title="元に戻す (Ctrl+Z)">↶ 元に戻す</button>
+  <button class="btn btn-outline btn-sm hist-btn" id="redoBtn" onclick="doRedo()" disabled title="やり直し (Ctrl+Y)">↷ やり直し</button>
 
   <div class="nav-jump" style="margin-left:auto; display:flex; gap:6px; align-items:center;">
     <span style="font-size:12px;color:var(--text-muted);">年月:</span>
@@ -485,6 +502,7 @@
       <input type="checkbox" id="filterKr" checked onchange="toggleFilter('kr',this)"> 🇰🇷 韓国祝日
     </label>
 
+    <span class="filter-label" style="font-weight:500;" title="予定バーの操作">操作: ドラッグ＝移動 ／ Ctrl(Option)+ドラッグ＝複製 ／ バーの端をドラッグ＝期間変更 ／ Ctrl+Z＝元に戻す</span>
     <div style="margin-left:auto;">
       <span id="entryCount" style="font-size:11px;color:var(--text-muted);"></span>
     </div>
@@ -642,6 +660,47 @@
       <button class="btn btn-warning btn-sm" id="remindBtn" onclick="openRemindFromEdit()" style="display:none;" title="リマインドを設定">🔔 リマインド</button>
       <button class="btn btn-outline btn-sm" onclick="closeModal()">キャンセル</button>
       <button class="btn btn-primary btn-sm" onclick="saveEntry()" id="saveBtn">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 予定の複製モーダル ===== -->
+<div class="modal-overlay hidden" id="dupModal">
+  <div class="modal" style="max-width:440px;">
+    <div class="modal-header">
+      <div class="modal-title">予定を複製</div>
+      <button class="modal-close" onclick="closeDupModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div id="dupSummary" style="font-size:12px; color:var(--text-muted); margin-bottom:10px; line-height:1.5;"></div>
+      <div class="dup-presets">
+        <button type="button" class="btn btn-outline btn-sm" onclick="setDupPreset('after')">直後</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="setDupPreset('week')">翌週</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="setDupPreset('same')">同じ日（別の担当者へ）</button>
+      </div>
+      <div class="form-group">
+        <label>複製先の担当者</label>
+        <select id="dupStaff" onchange="updateDupPreview()"></select>
+      </div>
+      <div class="form-group">
+        <label>複製先の開始日</label>
+        <input type="date" id="dupStart" onchange="updateDupPreview()" style="padding:7px 10px; border:1px solid var(--border); border-radius:7px; font-size:13px;">
+      </div>
+      <div style="display:flex; gap:10px;">
+        <div class="form-group" style="flex:1;">
+          <label>繰り返し回数</label>
+          <input type="number" id="dupCount" min="1" max="30" value="1" oninput="updateDupPreview()">
+        </div>
+        <div class="form-group" style="flex:1;">
+          <label>間隔（日）</label>
+          <input type="number" id="dupInterval" min="1" max="366" value="7" oninput="updateDupPreview()">
+        </div>
+      </div>
+      <div id="dupPreview" style="font-size:12px; color:var(--text-muted); line-height:1.6;"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline btn-sm" onclick="closeDupModal()">キャンセル</button>
+      <button class="btn btn-primary btn-sm" id="dupOkBtn" onclick="confirmDup()">複製する</button>
     </div>
   </div>
 </div>
@@ -984,6 +1043,7 @@ function markUserAction() { _lastUserActionTs = Date.now(); }
 async function autoRefresh() {
   // ユーザー操作から15秒以内はautoRefreshをスキップ（操作直後の上書き防止）
   if (Date.now() - _lastUserActionTs < 15000) return;
+  if (resizeState || _histBusy) return;   // 操作中は再描画しない
   try {
     const data = await API.getSchedule(currentYear, currentMonth);
     scheduleData = data;
@@ -1305,7 +1365,7 @@ function renderTable() {
                 + `oncontextmenu="onEntryContextMenu(event,'${sp.id}')" `
                 + `onmouseenter="showEntryPopup(this,this.dataset.content)" onmouseleave="hideEntryPopup()" `
                 + `style="background:${sp.color};${textColor}">`
-                + `${labelText}</span>`;
+                + `${labelText}${(sp.pos === 'solo' || sp.pos === 'start') ? '<span class="rz-handle rz-l" data-edge="start" title="ドラッグで開始日を変更"></span>' : ''}${(sp.pos === 'solo' || sp.pos === 'end') ? '<span class="rz-handle rz-r" data-edge="end" title="ドラッグで終了日を変更"></span>' : ''}</span>`;
         }
       } else if (dayEntries.length > 0) {
         // ===== 通常タグ =====
@@ -1455,7 +1515,7 @@ function onEntryDragStart(event) {
     groupLen:   groupDays.length,
   };
 
-  event.dataTransfer.effectAllowed = 'move';
+  event.dataTransfer.effectAllowed = 'copyMove';
   event.dataTransfer.setData('text/plain', dragState.id);
   setTimeout(() => el.classList.add('dragging'), 0);
 }
@@ -1472,7 +1532,7 @@ function onCellDragOver(event) {
   if (staffDragState && staffDragState.source === 'row') return;
   if (!dragState) return;
   event.preventDefault();
-  event.dataTransfer.dropEffect = 'move';
+  event.dataTransfer.dropEffect = (event.ctrlKey || event.altKey) ? 'copy' : 'move';
   // td 自体にハイライト（td が event.currentTarget）
   const td = event.currentTarget;
   if (!td.classList.contains('drag-over')) td.classList.add('drag-over');
@@ -1492,53 +1552,49 @@ async function onCellDrop(event, toStaff, toDay) {
   td.classList.remove('drag-over');
 
   if (!dragState) return;
-
-  const { staff: fromStaff, day: fromDay, groupIds, dragOffset, groupLen } = dragState;
+  const ds = dragState;
   dragState = null;
-
-  // ドロップ先のグループ先頭日 = toDay - dragOffset
-  const toStartDay = toDay - dragOffset;
-
-  // 同じ位置へのドロップは無視
-  if (fromStaff === toStaff && fromDay === toDay) return;
-
-  // グループ全件を日付オフセット付きで一括更新
-  // groupIds は [{id, day}, ...] で day 昇順
-  const sortedGroup = [...groupIds].sort((a, b) => a.day - b.day);
-
-  // 移動先の日付を計算（先頭からの offset = g.day - sortedGroup[0].day）
-  const updates = sortedGroup.map((g, i) => ({
-    id:    g.id,
-    day:   toStartDay + i,   // 先頭からi日後
-    staff: toStaff,
-    year:  currentYear,
-    month: currentMonth,
-  }));
-
-  // 日付の妥当性チェック（1〜月末）
-  const { days } = scheduleData;
-  const maxDay = days[days.length - 1].day;
-  if (updates.some(u => u.day < 1 || u.day > maxDay)) {
-    showToast('移動先が月をはみ出します', 'error');
-    return;
-  }
+  const isCopy = !!(event.ctrlKey || event.altKey);
 
   try {
-    markUserAction();
-    await Promise.all(updates.map(u =>
-      API.updateSchedule(u.id, { staff: u.staff, year: u.year, month: u.month, day: u.day })
-    ));
-    const label = groupLen > 1
-      ? `${groupLen}日分を移動しました（${toStaff} ${currentMonth}/${updates[0].day}〜${currentMonth}/${updates[updates.length-1].day}）`
-      : `${toStaff}（${currentMonth}/${toDay}）に移動しました`;
-    showToast(label, 'success');
-    await loadSchedule();
+    // 月をまたぐ予定でも期間全体を1つとして扱う
+    const entry = scheduleData.schedules.find(s => s.id === ds.id);
+    if (!entry) return;
+    let group = [entry];
+    try { group = await findEditGroup(entry); } catch (e) { group = [entry]; }
+    const idx = Math.max(0, group.findIndex(e => e.id === ds.id));
+    const startDate = new Date(currentYear, currentMonth - 1, toDay - idx);  // ドロップ位置が掴んだ日になる
+    const first = group[0];
+    const fromDate = new Date(first.year, first.month - 1, Number(first.day));
+
+    if (!isCopy && first.staff === toStaff && fromDate.getTime() === startDate.getTime()) return; // 同じ位置
+
+    const n = group.length;
+    const rangeTxt = n > 1
+      ? `${fmtMD(startDate)}〜${fmtMD(shiftDateObj(startDate, n - 1))}`
+      : fmtMD(startDate);
+    const name = shortText(entry.content);
+
+    if (isCopy) {
+      const { ops, skipped } = await buildCopyOps(group, toStaff, [startDate]);
+      if (!ops.length) { showToast('同じ予定が既にあるため複製しませんでした', 'error'); return; }
+      const res = await runBatch(ops, `「${name}」を複製`);
+      doneToast(`複製しました（${toStaff} ${rangeTxt}${skipped ? `・重複${skipped}日分は除外` : ''}）`, res);
+      await afterBatch(res);
+    } else {
+      const ops = group.map((g, i) => {
+        const t = shiftDate(startDate, i);
+        return { op: 'update', id: g.id, fields: { staff: toStaff, year: t.year, month: t.month, day: t.day } };
+      });
+      const res = await runBatch(ops, `「${name}」を移動`);
+      doneToast(n > 1 ? `${n}日分を移動しました（${toStaff} ${rangeTxt}）` : `${toStaff}（${rangeTxt}）に移動しました`, res);
+      await afterBatch(res);
+    }
   } catch (e) {
-    showToast('移動に失敗しました', 'error');
+    showToast(isCopy ? '複製に失敗しました' : '移動に失敗しました', 'error');
   }
 }
 
-// ===== 担当者パネル =====
 function renderStaffPanel() {
   if (!scheduleData) return;
   const staff = scheduleData.staff || [];
@@ -1793,15 +1849,422 @@ function jumpToMonth() {
   loadSchedule();
 }
 
+// ===================================================
+// ===== 一括更新 / 元に戻す・やり直し =====
+// ===================================================
+// 予定の変更はすべて /api/schedule/batch 経由（1回の保存・失敗時は全部取り消し）。
+// サーバーが返す「逆操作」を履歴に積み、元に戻す/やり直しはそれを同じAPIに送るだけ。
+const undoStack = [];
+const redoStack = [];
+const HIST_LIMIT = 50;
+let _histBusy = false;
+
+const shortText = (t, n = 12) => { t = String(t || ''); return t.length > n ? t.slice(0, n) + '…' : t; };
+const fmtMD = d => `${d.getMonth() + 1}/${d.getDate()}`;
+const entDate = e => new Date(e.year, e.month - 1, Number(e.day));
+function shiftDateObj(date, n) { return new Date(date.getFullYear(), date.getMonth(), date.getDate() + n); }
+function shiftDate(date, n) {
+  const d = shiftDateObj(date, n);
+  return { year: d.getFullYear(), month: d.getMonth() + 1, day: d.getDate() };
+}
+
+async function batchRequest(payload) {
+  const r = await fetch('/api/schedule/batch', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  if (!r.ok) {
+    let msg = '';
+    try { const j = await r.json(); msg = typeof j.detail === 'string' ? j.detail : ''; } catch (e) {}
+    const err = new Error(msg || ('HTTP ' + r.status));
+    err.status = r.status;
+    throw err;
+  }
+  return r.json();
+}
+
+async function runBatch(ops, label) {
+  if (!ops.length) return null;
+  markUserAction();
+  const res = await batchRequest({ ops });
+  const item = { label, inverse: res.inverse };
+  undoStack.push(item);
+  if (undoStack.length > HIST_LIMIT) undoStack.shift();
+  redoStack.length = 0;
+  res._hist = item;
+  updateHistButtons();
+  return res;
+}
+
+// 完了トースト（直後なら「元に戻す」ボタン付き）
+function doneToast(msg, res) {
+  const item = res && res._hist;
+  showToast(msg, 'success', item ? {
+    label: '元に戻す',
+    fn: () => {
+      if (undoStack[undoStack.length - 1] === item) doUndo();
+      else showToast('その後に別の操作があったため、このボタンでは戻せません（Ctrl+Zで順に戻せます）', 'error');
+    }
+  } : null);
+}
+
+// 変更後の再描画。変更が今表示中の月に無ければ、その月へ移動する
+async function afterBatch(res) {
+  const months = (res && res.months) || [];
+  if (months.length && !months.some(([y, m]) => y === currentYear && m === currentMonth)) {
+    currentYear = months[0][0]; currentMonth = months[0][1];
+  }
+  await loadSchedule();
+  await checkReminders();
+}
+
+function updateHistButtons() {
+  const u = document.getElementById('undoBtn'), r = document.getElementById('redoBtn');
+  if (!u || !r) return;
+  const ut = undoStack[undoStack.length - 1], rt = redoStack[redoStack.length - 1];
+  u.disabled = !ut || _histBusy; r.disabled = !rt || _histBusy;
+  u.title = ut ? `元に戻す: ${ut.label} (Ctrl+Z)` : '元に戻す (Ctrl+Z)';
+  r.title = rt ? `やり直し: ${rt.label} (Ctrl+Y)` : 'やり直し (Ctrl+Y)';
+}
+
+async function stepHistory(from, to, verb) {
+  if (_histBusy || !from.length) return;
+  _histBusy = true;
+  updateHistButtons();
+  const item = from[from.length - 1];
+  try {
+    markUserAction();
+    const res = await batchRequest({ ops: item.inverse.ops, reminders: item.inverse.reminders || [] });
+    from.pop();
+    to.push({ label: item.label, inverse: res.inverse });
+    showToast(`${verb}：${item.label}`, 'success');
+    await afterBatch(res);
+  } catch (e) {
+    if (e.status === 409) {
+      from.pop();
+      showToast('操作できませんでした（その後に他の変更があったため）', 'error');
+    } else {
+      showToast(`${verb === '元に戻しました' ? '元に戻す' : 'やり直し'}に失敗しました`, 'error');
+    }
+  } finally {
+    _histBusy = false;
+    updateHistButtons();
+  }
+}
+function doUndo() { return stepHistory(undoStack, redoStack, '元に戻しました'); }
+function doRedo() { return stepHistory(redoStack, undoStack, 'やり直しました'); }
+
+async function deleteScheduleUndoable(id) {
+  const entry = scheduleData && scheduleData.schedules.find(s => s.id === id);
+  try {
+    const res = await runBatch([{ op: 'delete', id }], `「${shortText(entry ? entry.content : '予定')}」を削除`);
+    doneToast('削除しました', res);
+    await afterBatch(res);
+    return true;
+  } catch (e) {
+    showToast('削除エラー', 'error');
+    return false;
+  }
+}
+
+// 指定担当者・内容・色で、既に予定がある日付のセットを返す（複製時の重複防止）
+async function findExistingDates(staff, content, color, targets) {
+  const col = color || '#3b82f6';
+  const cache = {};
+  const out = new Set();
+  for (const t of targets) {
+    const k = `${t.year}-${t.month}`;
+    if (!cache[k]) {
+      try { cache[k] = (await API.getSchedule(t.year, t.month)).schedules || []; } catch (e) { cache[k] = []; }
+    }
+  }
+  for (const t of targets) {
+    const list = cache[`${t.year}-${t.month}`];
+    if (list.some(e => e.staff === staff && e.content === content && (e.color || '#3b82f6') === col && Number(e.day) === t.day)) {
+      out.add(`${t.year}-${t.month}-${t.day}`);
+    }
+  }
+  return out;
+}
+
+// group（日付昇順の予定配列）を、startDates の各日を先頭にして toStaff へ複製する create 操作を作る
+async function buildCopyOps(group, toStaff, startDates) {
+  const g0 = group[0];
+  const targets = [];
+  for (const sd of startDates) for (let i = 0; i < group.length; i++) targets.push(shiftDate(sd, i));
+  const exist = await findExistingDates(toStaff, g0.content, g0.color, targets);
+  const seen = new Set();
+  const ops = [];
+  let skipped = 0;
+  for (const t of targets) {
+    const key = `${t.year}-${t.month}-${t.day}`;
+    if (exist.has(key) || seen.has(key)) { skipped++; continue; }
+    seen.add(key);
+    ops.push({ op: 'create', entry: { ...t, staff: toStaff, content: g0.content, color: g0.color || '#3b82f6' } });
+  }
+  return { ops, skipped };
+}
+
+// ===================================================
+// ===== 複製（右クリック → 翌週にも複製 / 複製…） =====
+// ===================================================
+let _dup = null;   // { group, first, last }
+
+async function quickDuplicate(id, plusDays) {
+  const entry = scheduleData.schedules.find(s => s.id === id);
+  if (!entry) return;
+  try {
+    let group = [entry];
+    try { group = await findEditGroup(entry); } catch (e) {}
+    const start = shiftDateObj(entDate(group[0]), plusDays);
+    const { ops, skipped } = await buildCopyOps(group, entry.staff, [start]);
+    if (!ops.length) { showToast('同じ予定が既にあるため複製しませんでした', 'error'); return; }
+    const res = await runBatch(ops, `「${shortText(entry.content)}」を複製`);
+    const end = shiftDateObj(start, group.length - 1);
+    doneToast(`複製しました（${group.length > 1 ? `${fmtMD(start)}〜${fmtMD(end)}` : fmtMD(start)}${skipped ? `・重複${skipped}日分は除外` : ''}）`, res);
+    await afterBatch(res);
+  } catch (e) {
+    showToast('複製に失敗しました', 'error');
+  }
+}
+
+const _isoOf = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+async function openDupModal(id) {
+  const entry = scheduleData.schedules.find(s => s.id === id);
+  if (!entry) return;
+  let group = [entry];
+  try { group = await findEditGroup(entry); } catch (e) {}
+  const first = entDate(group[0]), last = entDate(group[group.length - 1]);
+  _dup = { group, first, last };
+  document.getElementById('dupSummary').innerHTML =
+    `<b>${escHtml(entry.content)}</b><br>${escHtml(entry.staff)} ／ ${fmtMD(first)}〜${fmtMD(last)}（${group.length}日間）`;
+  const staffSel = document.getElementById('dupStaff');
+  staffSel.innerHTML = (scheduleData.staff || []).map(st =>
+    `<option value="${escHtml(st)}" ${st === entry.staff ? 'selected' : ''}>${escHtml(st)}</option>`).join('');
+  document.getElementById('dupCount').value = 1;
+  document.getElementById('dupInterval').value = 7;
+  document.getElementById('dupStart').value = _isoOf(shiftDateObj(first, 7));
+  updateDupPreview();
+  document.getElementById('dupModal').classList.remove('hidden');
+}
+
+function closeDupModal() {
+  document.getElementById('dupModal').classList.add('hidden');
+  _dup = null;
+}
+
+function setDupPreset(kind) {
+  if (!_dup) return;
+  const n = _dup.group.length;
+  const d = kind === 'after' ? shiftDateObj(_dup.first, n) : kind === 'week' ? shiftDateObj(_dup.first, 7) : _dup.first;
+  document.getElementById('dupStart').value = _isoOf(d);
+  document.getElementById('dupInterval').value = kind === 'after' ? n : 7;
+  updateDupPreview();
+}
+
+function _dupStarts() {
+  if (!_dup) return null;
+  const v = document.getElementById('dupStart').value;
+  const count = parseInt(document.getElementById('dupCount').value);
+  const interval = parseInt(document.getElementById('dupInterval').value);
+  if (!v || !(count >= 1) || !(interval >= 1)) return null;
+  const start = new Date(v + 'T00:00:00');
+  const starts = [];
+  for (let k = 0; k < Math.min(count, 30); k++) starts.push(shiftDateObj(start, k * interval));
+  return starts;
+}
+
+function updateDupPreview() {
+  const box = document.getElementById('dupPreview');
+  const starts = _dupStarts();
+  if (!starts) { box.textContent = ''; return; }
+  const n = _dup.group.length;
+  const fmt = sd => n > 1 ? `${sd.getMonth() + 1}/${sd.getDate()}〜${fmtMD(shiftDateObj(sd, n - 1))}` : fmtMD(sd);
+  const shown = starts.slice(0, 6).map(fmt).join('、') + (starts.length > 6 ? ` …ほか${starts.length - 6}件` : '');
+  box.textContent = `${starts.length}回複製（計${starts.length * n}日分）: ${shown}`;
+}
+
+async function confirmDup() {
+  const starts = _dupStarts();
+  if (!starts) { showToast('開始日・回数・間隔を正しく入力してください', 'error'); return; }
+  const n = _dup.group.length;
+  if (starts.length * n > 500) { showToast('一度に複製できるのは合計500日分までです', 'error'); return; }
+  const toStaff = document.getElementById('dupStaff').value;
+  const btn = document.getElementById('dupOkBtn');
+  btn.disabled = true;
+  try {
+    const group = _dup.group;
+    const { ops, skipped } = await buildCopyOps(group, toStaff, starts);
+    if (!ops.length) { showToast('同じ予定が既にあるため複製しませんでした', 'error'); return; }
+    const res = await runBatch(ops, `「${shortText(group[0].content)}」を複製`);
+    closeDupModal();
+    doneToast(`複製しました（${starts.length}回・${ops.length}日分${skipped ? `・重複${skipped}日分は除外` : ''}）`, res);
+    await afterBatch(res);
+  } catch (e) {
+    showToast('複製に失敗しました', 'error');
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+// ===================================================
+// ===== バー端のドラッグで期間変更（リサイズ） =====
+// ===================================================
+let resizeState = null;
+let _resizeEndTs = 0;
+
+document.addEventListener('mousedown', (e) => {
+  const h = e.target.closest && e.target.closest('.rz-handle');
+  if (!h || e.button !== 0) return;
+  const bar = h.closest('.span-bar');
+  if (!bar) return;
+  e.preventDefault();       // ネイティブのドラッグ（移動）を始めさせない
+  e.stopPropagation();
+  hideEntryPopup();
+  let ids = [];
+  try { ids = JSON.parse(bar.dataset.groupIds || '[]'); } catch (err) {}
+  const days = ids.map(g => Number(g.day));
+  if (!days.length) return;
+  const cols = [...document.querySelectorAll('#scheduleTable thead th.th-day')].map(th => {
+    const r = th.getBoundingClientRect();
+    return { day: Number(th.dataset.day), left: r.left, right: r.right };
+  }).filter(c => c.right - c.left > 0);
+  const edge = h.dataset.edge;
+  const visStart = Math.min(...days), visEnd = Math.max(...days);
+  bar.draggable = false;
+  resizeState = {
+    edge, bar, id: bar.dataset.id, visStart, visEnd, cols,
+    orig: edge === 'end' ? visEnd : visStart,
+    target: edge === 'end' ? visEnd : visStart,
+    barRect: bar.getBoundingClientRect(), ghost: null, x0: e.clientX, moved: false, busy: false,
+  };
+  document.body.classList.add('resizing');
+}, true);
+
+function _resizeDayAt(x) {
+  const cols = resizeState.cols;
+  if (!cols.length) return resizeState.orig;
+  if (x < cols[0].left) return cols[0].day;
+  if (x >= cols[cols.length - 1].right) return cols[cols.length - 1].day;
+  const c = cols.find(c => x >= c.left && x < c.right);
+  return c ? c.day : resizeState.target;
+}
+
+function _resizeDraw() {
+  const st = resizeState;
+  const wrapper = document.querySelector('.table-wrapper');
+  if (!wrapper) return;
+  const colOf = d => st.cols.find(c => c.day === d);
+  const a = st.edge === 'end' ? st.visStart : st.target;
+  const b = st.edge === 'end' ? st.target : st.visEnd;
+  const ca = colOf(a), cb = colOf(b);
+  if (!ca || !cb) return;
+  if (!st.ghost) {
+    st.ghost = document.createElement('div');
+    st.ghost.className = 'resize-ghost';
+    st.ghost.innerHTML = '<span class="rg-label"></span>';
+    wrapper.appendChild(st.ghost);
+  }
+  const wr = wrapper.getBoundingClientRect();
+  st.ghost.style.left = (ca.left - wr.left + wrapper.scrollLeft) + 'px';
+  st.ghost.style.width = (cb.right - ca.left) + 'px';
+  st.ghost.style.top = (st.barRect.top - wr.top + wrapper.scrollTop) + 'px';
+  st.ghost.style.height = st.barRect.height + 'px';
+  st.ghost.firstChild.textContent = `${currentMonth}/${a}〜${currentMonth}/${b}（${b - a + 1}日間）`;
+}
+
+document.addEventListener('mousemove', (e) => {
+  const st = resizeState;
+  if (!st || st.busy) return;
+  if (Math.abs(e.clientX - st.x0) > 3) st.moved = true;
+  if (!st.moved) return;
+  let day = _resizeDayAt(e.clientX);
+  if (st.edge === 'end') day = Math.max(day, st.visStart); else day = Math.min(day, st.visEnd);
+  st.target = day;
+  _resizeDraw();
+});
+
+document.addEventListener('mouseup', async () => {
+  const st = resizeState;
+  if (!st || st.busy) return;
+  document.body.classList.remove('resizing');
+  if (st.ghost) { st.ghost.remove(); st.ghost = null; }
+  if (st.moved) _resizeEndTs = Date.now();   // 直後の click（編集画面が開く）を抑止
+  if (!st.moved || st.target === st.orig) {
+    st.bar.draggable = true;
+    resizeState = null;
+    return;
+  }
+  st.busy = true;
+  try {
+    await applyResize(st);
+  } finally {
+    resizeState = null;
+  }
+});
+
+// ドラッグ中に起きた click は無視（編集モーダル・セル追加が誤って開かないように）
+document.addEventListener('click', (e) => {
+  if (Date.now() - _resizeEndTs < 400) { e.stopPropagation(); e.preventDefault(); }
+}, true);
+document.addEventListener('dragstart', (e) => { if (resizeState) e.preventDefault(); }, true);
+
+async function applyResize(st) {
+  const entry = scheduleData.schedules.find(s => s.id === st.id);
+  if (!entry) return;
+  try {
+    let group = [entry];
+    try { group = await findEditGroup(entry); } catch (e) { group = [entry]; }
+    const first = group[0], last = group[group.length - 1];
+    const startDate = entDate(first), endDate = entDate(last);
+    const visEdgeDate = new Date(currentYear, currentMonth - 1, st.orig);
+    const trueEdge = st.edge === 'end' ? endDate : startDate;
+    if (visEdgeDate.getTime() !== trueEdge.getTime()) {
+      showToast('この予定は前後の月に続いています。編集画面から期間を変更してください', 'error');
+      return;
+    }
+    const newDate = new Date(currentYear, currentMonth - 1, st.target);
+    const ops = [];
+    if (st.edge === 'end') {
+      if (newDate > endDate) {
+        const n = Math.round((newDate - endDate) / 86400000);
+        const { ops: c } = await buildCopyOps(Array.from({ length: n }, () => first), first.staff, [shiftDateObj(endDate, 1)]);
+        ops.push(...c);
+      } else {
+        for (const g of group) if (entDate(g) > newDate) ops.push({ op: 'delete', id: g.id });
+      }
+    } else {
+      if (newDate < startDate) {
+        const n = Math.round((startDate - newDate) / 86400000);
+        const { ops: c } = await buildCopyOps(Array.from({ length: n }, () => first), first.staff, [newDate]);
+        ops.push(...c);
+      } else {
+        for (const g of group) if (entDate(g) < newDate) ops.push({ op: 'delete', id: g.id });
+      }
+    }
+    if (!ops.length) { await loadSchedule(); return; }
+    const ns = st.edge === 'end' ? startDate : newDate;
+    const ne = st.edge === 'end' ? newDate : endDate;
+    const res = await runBatch(ops, `「${shortText(entry.content)}」の期間を変更`);
+    doneToast(`期間を変更しました（${fmtMD(ns)}〜${fmtMD(ne)}・${Math.round((ne - ns) / 86400000) + 1}日間）`, res);
+    await afterBatch(res);
+  } catch (e) {
+    showToast('期間の変更に失敗しました', 'error');
+    await loadSchedule();
+  }
+}
+
 // ===== セルクリック =====
 // ===== コピー＆ペースト =====
 let _copiedEntry = null; // { content, color }
 let _pasteLock = false;  // 貼り付け処理中の二重実行防止
 
 function setCopyEntry(entry) {
-  _copiedEntry = { content: entry.content, color: entry.color || '#3b82f6' };
+  const days = entry.days || 1;
+  _copiedEntry = { content: entry.content, color: entry.color || '#3b82f6', days };
   document.getElementById('copyBannerText').textContent =
-    `「${entry.content.substring(0, 30)}${entry.content.length > 30 ? '...' : ''}」をコピー中 — セルをクリックして貼り付け`;
+    `「${entry.content.substring(0, 30)}${entry.content.length > 30 ? '...' : ''}」${days > 1 ? `（${days}日間）` : ''}をコピー中 — セルをクリックして貼り付け`;
   document.getElementById('copyBanner').classList.remove('hidden');
   document.getElementById('scheduleTable').classList.add('paste-ready');
   hideCtxMenu();
@@ -1897,6 +2360,9 @@ function onEntryContextMenu(event, entryId) {
   const items = [
     { label: 'コピー',  fn: () => _ctxCopy() },
     'sep',
+    { label: '翌週にも複製（+7日）', fn: () => quickDuplicate(entryId, 7) },
+    { label: '複製…（担当者・日付・回数を指定）', fn: () => openDupModal(entryId) },
+    'sep',
     { label: '編集',    fn: () => _ctxEdit(entryId) },
     { label: '削除',    fn: () => _ctxDelete(entryId), cls: 'danger' },
   ];
@@ -1908,7 +2374,17 @@ function onEntryContextMenu(event, entryId) {
   showCtxMenu(event.clientX, event.clientY, items);
 }
 
-function _ctxCopy() { if (window._ctxEntry) setCopyEntry(window._ctxEntry); }
+async function _ctxCopy() {
+  const e = window._ctxEntry;
+  if (!e) return;
+  // 期間（連続バー）全体をコピー対象にする
+  let days = 1;
+  try {
+    const full = scheduleData.schedules.find(s => s.id === e.id);
+    if (full) days = (await findEditGroup(full)).length;
+  } catch (err) { days = 1; }
+  setCopyEntry({ content: e.content, color: e.color, days });
+}
 function _ctxEdit(id) {
   const fakeEv = { stopPropagation: () => {} };
   editEntry(fakeEv, id);
@@ -1916,11 +2392,7 @@ function _ctxEdit(id) {
 function _ctxDelete(id) {
   clearCopy();
   if (!confirm('この予定を削除しますか？')) return;
-  markUserAction();
-  API.deleteSchedule(id).then(() => {
-    showToast('削除しました', 'success');
-    loadSchedule();
-  }).catch(() => showToast('削除エラー', 'error'));
+  deleteScheduleUndoable(id);
 }
 function _ctxPasteNext(id) {
   if (!_copiedEntry || !window._ctxEntry) return;
@@ -1937,9 +2409,15 @@ async function _pasteToCell(staffName, year, month, day) {
   const saved = _copiedEntry; // clearCopy前に退避
   clearCopy(); // 貼り付け後はコピーモードを即解除
   try {
-    await API.createSchedule({ staff: staffName, year, month, day, content: saved.content, color: saved.color });
-    showToast(`貼り付けました (${staffName} ${month}/${day})`, 'success');
-    await loadSchedule();
+    const n = saved.days || 1;
+    const group = Array.from({ length: n }, () => saved);
+    const startDate = new Date(year, month - 1, day);
+    const { ops, skipped } = await buildCopyOps(group, staffName, [startDate]);
+    if (!ops.length) { showToast('同じ予定が既にあるため貼り付けませんでした', 'error'); return; }
+    const res = await runBatch(ops, `「${shortText(saved.content)}」を貼り付け`);
+    const rangeTxt = n > 1 ? `${fmtMD(startDate)}〜${fmtMD(shiftDateObj(startDate, n - 1))}` : `${month}/${day}`;
+    doneToast(`貼り付けました (${staffName} ${rangeTxt}${skipped ? `・重複${skipped}日分は除外` : ''})`, res);
+    await afterBatch(res);
   } catch(e) {
     showToast('貼り付けに失敗しました', 'error');
   } finally {
@@ -2179,13 +2657,18 @@ async function saveEntry() {
   markUserAction();
 
   try {
+    // すべての変更を1回の一括リクエストにまとめる（保存/GitHub反映は1回・途中失敗なら全部取り消し・「元に戻す」対象）
+    const ops = [];
+    let label = '', msg = '';
+    const name = shortText(content);
+
     if (editingId && !useRange) {
       // ===== 既存を単日で編集 =====
       const year  = parseInt(document.getElementById('formYear').value);
       const month = parseInt(document.getElementById('formMonth').value);
       const day   = parseInt(document.getElementById('formDay').value);
-      await API.updateSchedule(editingId, { staff, year, month, day, content, color: selectedColor });
-      showToast('更新しました', 'success');
+      ops.push({ op: 'update', id: editingId, fields: { staff, year, month, day, content, color: selectedColor } });
+      label = `「${name}」を更新`; msg = '更新しました';
 
     } else if (useRange) {
       // ===== 期間一括（新規 or 既存どちらも） =====
@@ -2196,9 +2679,6 @@ async function saveEntry() {
       if (!dates) { showToast('終了日は開始日以降にしてください', 'error'); return; }
       if (dates.length > 90) { showToast('期間が長すぎます（最大90日）', 'error'); return; }
 
-      btn.textContent = '処理中...';
-
-      // 直列で処理（並列だとサーバー側のGitHub pushが競合してデータが欠落するため）
       if (editingId) {
         // 既存の期間（editingGroup）と新しい期間を突き合わせて差分だけ反映する。
         // 既存レコードは可能な限り再利用（IDを維持→リマインド等も保持）し、
@@ -2216,42 +2696,47 @@ async function saveEntry() {
         // 日付が変わらない分: 内容・色・担当者が違う場合だけ更新
         for (const e of sameDay) {
           if (e.staff !== staff || e.content !== content || (e.color || '#3b82f6') !== selectedColor) {
-            await API.updateSchedule(e.id, { staff, content, color: selectedColor });
+            ops.push({ op: 'update', id: e.id, fields: { staff, content, color: selectedColor } });
           }
         }
         // 日付が変わる分: 余った既存レコードを新しい日付へ移動（足りなければ新規作成）
         for (const d of addDates) {
           const e = freeOld.shift();
           if (e) {
-            await API.updateSchedule(e.id, { staff, year: d.year, month: d.month, day: d.day, content, color: selectedColor });
+            ops.push({ op: 'update', id: e.id, fields: { staff, year: d.year, month: d.month, day: d.day, content, color: selectedColor } });
           } else {
-            await API.createSchedule({ staff, year: d.year, month: d.month, day: d.day, content, color: selectedColor });
+            ops.push({ op: 'create', entry: { staff, year: d.year, month: d.month, day: d.day, content, color: selectedColor } });
           }
         }
         // 期間が短くなった分は削除
-        for (const e of freeOld) {
-          await API.deleteSchedule(e.id);
-        }
+        for (const e of freeOld) ops.push({ op: 'delete', id: e.id });
+        label = `「${name}」の期間を更新`; msg = `期間を更新しました（${dates.length}日分）`;
       } else {
         for (const { year, month, day } of dates) {
-          await API.createSchedule({ staff, year, month, day, content, color: selectedColor });
+          ops.push({ op: 'create', entry: { staff, year, month, day, content, color: selectedColor } });
         }
+        label = `「${name}」を追加`; msg = `追加しました（${dates.length}日分）`;
       }
-
-      const label = editingId ? '期間を更新しました' : '追加しました';
-      showToast(`${label}（${dates.length}日分）`, 'success');
 
     } else {
       // ===== 単日新規追加 =====
       const year  = parseInt(document.getElementById('formYear').value);
       const month = parseInt(document.getElementById('formMonth').value);
       const day   = parseInt(document.getElementById('formDay').value);
-      await API.createSchedule({ staff, year, month, day, content, color: selectedColor });
-      showToast('追加しました', 'success');
+      ops.push({ op: 'create', entry: { staff, year, month, day, content, color: selectedColor } });
+      label = `「${name}」を追加`; msg = '追加しました';
     }
 
+    if (!ops.length) {
+      showToast('変更はありません', 'success');
+      closeModal();
+      return;
+    }
+    btn.textContent = '処理中...';
+    const res = await runBatch(ops, label);
+    doneToast(msg, res);
     closeModal();
-    await loadSchedule();
+    await afterBatch(res);
   } catch (e) {
     showToast('エラーが発生しました', 'error');
   } finally {
@@ -2263,18 +2748,9 @@ async function saveEntry() {
 async function deleteEntry() {
   if (!editingId) return;
   if (!confirm('この予定を削除しますか？')) return;
-  markUserAction();
-  try {
-    await API.deleteSchedule(editingId);
-    showToast('削除しました', 'success');
-    closeModal();
-    await loadSchedule();
-  } catch (e) {
-    showToast('削除エラー', 'error');
-  }
+  if (await deleteScheduleUndoable(editingId)) closeModal();
 }
 
-// ===== カラー選択 =====
 function selectColor(el) {
   document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('selected'));
   el.classList.add('selected');
@@ -2352,16 +2828,16 @@ async function copyPrevMonth() {
   if (!confirm(`${prevYear}年${prevMonth}月の予定を今月にコピーしますか？`)) return;
   try {
     const prev = await API.getSchedule(prevYear, prevMonth);
-    let count = 0;
-    for (const s of prev.schedules) {
-      await API.createSchedule({
-        year: currentYear, month: currentMonth,
-        staff: s.staff, day: s.day, content: s.content, color: s.color
-      });
-      count++;
-    }
-    showToast(`${count}件コピーしました`, 'success');
-    await loadSchedule();
+    const maxDay = scheduleData.days.length;
+    const src = prev.schedules.filter(s => Number(s.day) <= maxDay);   // 今月に無い日（31日など）は除外
+    const skipped = prev.schedules.length - src.length;
+    const ops = src.map(s => ({ op: 'create', entry: {
+      year: currentYear, month: currentMonth, staff: s.staff, day: Number(s.day), content: s.content, color: s.color
+    }}));
+    if (!ops.length) { showToast('コピーする予定がありません', 'error'); return; }
+    const res = await runBatch(ops, `前月の予定をコピー（${ops.length}件）`);
+    doneToast(`${ops.length}件コピーしました${skipped ? `（今月に無い日付の${skipped}件は除外）` : ''}`, res);
+    await afterBatch(res);
   } catch (e) {
     showToast('コピーエラー', 'error');
   }
@@ -2391,13 +2867,25 @@ document.getElementById('searchInput').addEventListener('input', (e) => {
 });
 
 // ===== トースト =====
-function showToast(msg, type = 'success') {
+function showToast(msg, type = 'success', action = null) {
   const container = document.getElementById('toastContainer');
   const el = document.createElement('div');
   el.className = `toast ${type}`;
-  el.textContent = msg;
+  const span = document.createElement('span');
+  span.textContent = msg;
+  el.appendChild(span);
+  if (action) {
+    // 古い「元に戻す」付きトーストは消す（最新の操作だけを戻せるようにする）
+    container.querySelectorAll('.toast.has-act').forEach(t => t.remove());
+    el.classList.add('has-act');
+    const b = document.createElement('button');
+    b.className = 'toast-act';
+    b.textContent = action.label;
+    b.onclick = () => { el.remove(); action.fn(); };
+    el.appendChild(b);
+  }
   container.appendChild(el);
-  setTimeout(() => el.remove(), 3000);
+  setTimeout(() => el.remove(), action ? 7000 : 3000);
 }
 
 // ===== リマインド機能 =====
@@ -2594,13 +3082,24 @@ document.addEventListener('keydown', (e) => {
     closeRemindListModal();
     closeRemindSetModal();
     closeVesselModal();
+    closeDupModal();
+  }
+  // Ctrl+Z / Ctrl+Y（Mac は Cmd）。入力欄・モーダル表示中は通常のテキスト編集を優先
+  if ((e.ctrlKey || e.metaKey) && !e.altKey && !isModalOpen()) {
+    const tag = (e.target && e.target.tagName) || '';
+    const typing = ['INPUT', 'TEXTAREA', 'SELECT'].includes(tag) || (e.target && e.target.isContentEditable);
+    if (!typing) {
+      const k = e.key.toLowerCase();
+      if (k === 'z' && !e.shiftKey) { e.preventDefault(); doUndo(); }
+      else if (k === 'y' || (k === 'z' && e.shiftKey)) { e.preventDefault(); doRedo(); }
+    }
   }
   if (e.key === 'ArrowLeft' && !isModalOpen()) changeMonth(-1);
   if (e.key === 'ArrowRight' && !isModalOpen()) changeMonth(1);
 });
 
 function isModalOpen() {
-  return ['scheduleModal','remindListModal','remindSetModal','vesselModal'].some(
+  return ['scheduleModal','remindListModal','remindSetModal','vesselModal','dupModal'].some(
     id => !document.getElementById(id).classList.contains('hidden')
   );
 }
@@ -2611,6 +3110,9 @@ document.getElementById('scheduleModal').addEventListener('click', (e) => {
 });
 document.getElementById('remindListModal').addEventListener('click', (e) => {
   if (e.target === document.getElementById('remindListModal')) closeRemindListModal();
+});
+document.getElementById('dupModal').addEventListener('click', (e) => {
+  if (e.target === document.getElementById('dupModal')) closeDupModal();
 });
 document.getElementById('remindSetModal').addEventListener('click', (e) => {
   if (e.target === document.getElementById('remindSetModal')) closeRemindSetModal();
