@@ -18968,105 +18968,96 @@
       "schedule_id": "1774",
       "remind_days_before": 1,
       "note": "",
-      "created_at": "2026-10-19T00:35:16.346076"
+      "created_at": "2026-10-19T00:35:16.346076",
+      "enabled": false
     },
     {
       "id": "2",
       "schedule_id": "1746",
       "remind_days_before": 0,
       "note": "",
-      "created_at": "2026-11-24T08:24:22.180776"
+      "created_at": "2026-11-24T08:24:22.180776",
+      "enabled": false
     },
     {
       "id": "3",
       "schedule_id": "2095",
       "remind_days_before": 3,
       "note": "",
-      "created_at": "2026-11-24T08:24:27.800499"
+      "created_at": "2026-11-24T08:24:27.800499",
+      "enabled": true
     },
     {
       "id": "4",
       "schedule_id": "1913",
       "remind_days_before": 1,
       "note": "軸馬力他確認する",
-      "created_at": "2026-11-24T11:17:50.813721"
-    },
-    {
-      "id": "5",
-      "schedule_id": "1913",
-      "remind_days_before": 1,
-      "note": "",
-      "created_at": "2026-11-27T01:07:55.901871"
+      "created_at": "2026-11-24T11:17:50.813721",
+      "enabled": false
     },
     {
       "id": "6",
       "schedule_id": "2242",
       "remind_days_before": 1,
       "note": "",
-      "created_at": "2026-12-09T06:45:52.337590"
+      "created_at": "2026-12-09T06:45:52.337590",
+      "enabled": true
     },
     {
       "id": "7",
       "schedule_id": "2245",
       "remind_days_before": 7,
       "note": "動静確認",
-      "created_at": "2026-12-10T02:29:27.918544"
+      "created_at": "2026-12-10T02:29:27.918544",
+      "enabled": false
     },
     {
       "id": "8",
       "schedule_id": "2259",
       "remind_days_before": 3,
       "note": "",
-      "created_at": "2026-12-11T00:17:52.541201"
+      "created_at": "2026-12-11T00:17:52.541201",
+      "enabled": true
     },
     {
       "id": "11",
       "schedule_id": "2246",
       "remind_days_before": 1,
       "note": "データ確認",
-      "created_at": "2026-12-11T01:08:07.925742"
+      "created_at": "2026-12-11T01:08:07.925742",
+      "enabled": true
     },
     {
       "id": "12",
       "schedule_id": "2255",
       "remind_days_before": 1,
       "note": "",
-      "created_at": "2026-12-11T02:35:49.120196"
+      "created_at": "2026-12-11T02:35:49.120196",
+      "enabled": false
     },
     {
       "id": "14",
       "schedule_id": "2297",
       "remind_days_before": 0,
       "note": "",
-      "created_at": "2026-12-15T08:01:36.671610"
+      "created_at": "2026-12-15T08:01:36.671610",
+      "enabled": true
     },
     {
       "id": "15",
       "schedule_id": "2220",
       "remind_days_before": 0,
       "note": "",
-      "created_at": "2026-12-17T01:00:06.939190"
+      "created_at": "2026-12-17T01:00:06.939190",
+      "enabled": true
     },
     {
       "id": "16",
       "schedule_id": "1877",
       "remind_days_before": 0,
       "note": "",
-      "created_at": "2026-12-21T00:18:54.940868"
-    },
-    {
-      "id": "17",
-      "schedule_id": "2220",
-      "remind_days_before": 0,
-      "note": "",
-      "created_at": "2026-12-21T06:10:17.472692"
-    },
-    {
-      "id": "18",
-      "schedule_id": "2220",
-      "remind_days_before": 0,
-      "note": "",
-      "created_at": "2026-12-21T06:10:43.993039"
+      "created_at": "2026-12-21T00:18:54.940868",
+      "enabled": true
     }
   ],
   "reminder_next_id": 19
