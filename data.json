@@ -18944,6 +18944,15 @@
       "staff": "石井",
       "content": "予定あり",
       "color": "#3b82f6"
+    },
+    {
+      "id": "2372",
+      "year": 2027,
+      "month": 4,
+      "day": 12,
+      "staff": "常石標準搭載",
+      "content": "SC472\nGT WINGへデータ出力",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -18970,7 +18979,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2372,
+  "next_id": 2373,
   "reminders": [
     {
       "id": "1",
