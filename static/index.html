@@ -365,6 +365,18 @@
     .remind-banner-item .badge.today { background: #dc2626; }
     .remind-banner-item .badge.soon { background: #d97706; }
 
+    /* リマインド通知から飛んだ予定の強調表示 */
+    .remind-banner-item .rb-text { cursor: pointer; border-radius: 4px; padding: 1px 3px; }
+    .remind-banner-item .rb-text:hover { background: #fde68a; text-decoration: underline; }
+    .remind-list-item .ri-info.clickable { cursor: pointer; }
+    .remind-list-item .ri-info.clickable:hover { text-decoration: underline; }
+    @keyframes remindFocusPulse { 0%,100% { filter: brightness(1); } 50% { filter: brightness(1.35) saturate(1.2); } }
+    .span-bar.remind-focus, .entry-tag.remind-focus { z-index: 7; animation: remindFocusPulse 0.9s ease-in-out infinite; }
+    .span-bar.remind-focus.bar-solo, .entry-tag.remind-focus { box-shadow: 0 0 0 3px #f59e0b, 0 0 0 5px rgba(220,38,38,.55); }
+    .span-bar.remind-focus.bar-start { box-shadow: 0 -3px 0 #f59e0b, 0 3px 0 #f59e0b, -3px 0 0 #f59e0b; }
+    .span-bar.remind-focus.bar-mid { box-shadow: 0 -3px 0 #f59e0b, 0 3px 0 #f59e0b; }
+    .span-bar.remind-focus.bar-end { box-shadow: 0 -3px 0 #f59e0b, 0 3px 0 #f59e0b, 3px 0 0 #f59e0b; }
+
     /* ===== 新造船 竣工予定 ===== */
     .vs-item { display:flex; align-items:center; gap:6px; padding:6px 0; border-bottom:1px solid var(--border); cursor:pointer; }
     .vs-item:last-child { border-bottom:none; }
@@ -1406,6 +1418,7 @@ function renderTable() {
 
   // フィルター状態を再適用
   applyColumnFilter();
+  applyRemindFocus();
 
   // テーブル再描画後にtheadの位置を再計算・バーオーバーレイ配置
   requestAnimationFrame(() => {
@@ -2944,7 +2957,7 @@ async function checkReminders() {
         const noteStr = r.note ? `　${escHtml(r.note)}` : '';
         return `<div class="remind-banner-item">
           <span class="badge ${badgeCls}">${lb.text}</span>
-          <span>${escHtml(s.staff)}：${escHtml(s.content.substring(0,30))}${s.content.length>30?'…':''}　（${remindRange(r)}）${noteStr}</span>
+          <span class="rb-text" onclick="focusReminder('${r.id}')" title="クリックでカレンダー上の予定を表示">${escHtml(s.staff)}：${escHtml(s.content.substring(0,30))}${s.content.length>30?'…':''}　（${remindRange(r)}）${noteStr}</span>
           <button class="rb-off" onclick="toggleRemind('${r.id}', false)" title="このリマインドをオフにする">オフ</button>
         </div>`;
       }).join('');
@@ -2956,6 +2969,63 @@ async function checkReminders() {
     renderTable(); // ●ドット再描画
   } catch(e) {}
 }
+
+// ===== リマインド通知 → カレンダー上の予定をハイライト =====
+let remindFocusIds = new Set();
+let remindFocusTimer = null;
+
+function applyRemindFocus() {
+  document.querySelectorAll('.remind-focus').forEach(el => el.classList.remove('remind-focus'));
+  if (!remindFocusIds.size) return;
+  document.querySelectorAll('.span-bar[data-id], .entry-tag[data-id]').forEach(el => {
+    if (remindFocusIds.has(el.dataset.id)) el.classList.add('remind-focus');
+  });
+}
+
+function clearRemindFocus() {
+  clearTimeout(remindFocusTimer);
+  remindFocusIds = new Set();
+  applyRemindFocus();
+}
+
+async function focusReminder(id) {
+  const r = remindersCache.find(x => String(x.id) === String(id));
+  if (!r) return;
+  closeRemindListModal();
+  try {
+    // 予定の開始月を表示（違う月を見ていたら移動）
+    const [y, m] = r.start_date.split('-').map(Number);
+    if (y !== currentYear || m !== currentMonth) {
+      currentYear = y; currentMonth = m;
+      await loadSchedule();
+    }
+    // 検索で絞り込み中だと見つからないことがあるので解除
+    if (searchQuery) {
+      searchQuery = '';
+      const si = document.getElementById('searchInput'); if (si) si.value = '';
+      renderTable();
+    }
+    remindFocusIds = new Set((r.schedule_ids || [r.schedule_id]).map(String));
+    applyRemindFocus();
+    const els = [...document.querySelectorAll('.span-bar.remind-focus, .entry-tag.remind-focus')];
+    if (!els.length) {
+      remindFocusIds = new Set();
+      showToast('この予定はカレンダーに表示されていません（担当者が削除されている可能性があります）', 'error');
+      return;
+    }
+    // 先頭のバーを画面中央へ（縦・横）
+    els.sort((a, b) => Number(a.dataset.day) - Number(b.dataset.day));
+    els[0].scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+    clearTimeout(remindFocusTimer);
+    remindFocusTimer = setTimeout(clearRemindFocus, 8000);
+  } catch (e) {
+    showToast('予定を表示できませんでした', 'error');
+  }
+}
+// 画面のほかの場所をクリックしたら強調表示を解除
+document.addEventListener('mousedown', (e) => {
+  if (remindFocusIds.size && !e.target.closest('.remind-banner-item .rb-text, .remind-list-item .ri-info')) clearRemindFocus();
+});
 
 // リマインドのオン/オフを手動で切り替える
 async function toggleRemind(id, enabled) {
@@ -3049,7 +3119,7 @@ async function renderRemindList() {
           <input type="checkbox" ${r.enabled ? 'checked' : ''} onchange="toggleRemind('${r.id}', this.checked)">
           <span class="sw-track"></span>
         </label>
-        <div class="ri-info">
+        <div class="ri-info clickable" onclick="focusReminder('${r.id}')" title="クリックでカレンダー上の予定を表示">
           <div style="font-weight:600; font-size:12px;">${escHtml(s.staff)}　<span style="color:var(--text-muted); font-weight:400;">${remindRange(r)}</span></div>
           <div style="font-size:12px; color:var(--text-muted);">${escHtml(s.content.substring(0,40))}${s.content.length>40?'…':''}</div>
           <div style="font-size:11px; margin-top:2px; color:var(--text-muted);">通知：開始の${r.remind_days_before}日前（${remindFmt(r.remind_date)}）${noteHtml}</div>
