@@ -371,7 +371,8 @@
     .remind-list-item .ri-info.clickable { cursor: pointer; }
     .remind-list-item .ri-info.clickable:hover { text-decoration: underline; }
     @keyframes remindFocusPulse { 0%,100% { filter: brightness(1); } 50% { filter: brightness(1.35) saturate(1.2); } }
-    .span-bar.remind-focus, .entry-tag.remind-focus { z-index: 7; animation: remindFocusPulse 0.9s ease-in-out infinite; }
+    /* z-index は上げない（上げると、バー上に重ねて描く文字ラベル .bar-overlay-label(z-index:5) を覆い隠してしまう） */
+    .span-bar.remind-focus, .entry-tag.remind-focus { animation: remindFocusPulse 0.9s ease-in-out infinite; }
     .span-bar.remind-focus.bar-solo, .entry-tag.remind-focus { box-shadow: 0 0 0 3px #f59e0b, 0 0 0 5px rgba(220,38,38,.55); }
     .span-bar.remind-focus.bar-start { box-shadow: 0 -3px 0 #f59e0b, 0 3px 0 #f59e0b, -3px 0 0 #f59e0b; }
     .span-bar.remind-focus.bar-mid { box-shadow: 0 -3px 0 #f59e0b, 0 3px 0 #f59e0b; }
