@@ -18935,6 +18935,15 @@
       "staff": "相原",
       "content": "納会",
       "color": "#3b82f6"
+    },
+    {
+      "id": "2370",
+      "year": 2027,
+      "month": 1,
+      "day": 31,
+      "staff": "石井",
+      "content": "予定あり",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -18961,7 +18970,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2370,
+  "next_id": 2371,
   "reminders": [
     {
       "id": "1",
