@@ -18971,6 +18971,15 @@
       "staff": "MOL/MOLDB",
       "content": "HHI3495竣工",
       "color": "#3b82f6"
+    },
+    {
+      "id": "2375",
+      "year": 2026,
+      "month": 12,
+      "day": 29,
+      "staff": "定免",
+      "content": "年休",
+      "color": "#fca5a5"
     }
   ],
   "staff": [
@@ -18997,7 +19006,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2375,
+  "next_id": 2376,
   "reminders": [
     {
       "id": "1",
