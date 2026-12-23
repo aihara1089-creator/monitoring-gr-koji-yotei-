@@ -18962,6 +18962,15 @@
       "staff": "MOL/MOLDB",
       "content": "KHI1771ガストライアル",
       "color": "#3b82f6"
+    },
+    {
+      "id": "2374",
+      "year": 2027,
+      "month": 1,
+      "day": 20,
+      "staff": "MOL/MOLDB",
+      "content": "HHI3495竣工",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -18988,7 +18997,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2374,
+  "next_id": 2375,
   "reminders": [
     {
       "id": "1",
