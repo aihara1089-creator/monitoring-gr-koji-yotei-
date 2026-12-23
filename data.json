@@ -19016,6 +19016,15 @@
       "staff": "seawise船",
       "content": "NIOVIS11188搭載工事　2/1VSAT開通  2/1移動、2/2~3搭載工事",
       "color": "#3b82f6"
+    },
+    {
+      "id": "2380",
+      "year": 2027,
+      "month": 1,
+      "day": 27,
+      "staff": "seawise船",
+      "content": "JMU津5313　1/27~28訪船",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -19042,7 +19051,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2380,
+  "next_id": 2381,
   "reminders": [
     {
       "id": "1",
