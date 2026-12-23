@@ -18953,6 +18953,15 @@
       "staff": "常石標準搭載",
       "content": "SC472\nGT WINGへデータ出力",
       "color": "#3b82f6"
+    },
+    {
+      "id": "2373",
+      "year": 2027,
+      "month": 1,
+      "day": 18,
+      "staff": "MOL/MOLDB",
+      "content": "KHI1771ガストライアル",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -18979,7 +18988,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2373,
+  "next_id": 2374,
   "reminders": [
     {
       "id": "1",
