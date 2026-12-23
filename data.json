@@ -19106,7 +19106,7 @@
       "remind_days_before": 1,
       "note": "データ確認",
       "created_at": "2026-12-11T01:08:07.925742",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "12",
