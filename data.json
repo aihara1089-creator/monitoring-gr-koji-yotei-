@@ -18980,6 +18980,42 @@
       "staff": "定免",
       "content": "年休",
       "color": "#fca5a5"
+    },
+    {
+      "id": "2376",
+      "year": 2027,
+      "month": 2,
+      "day": 1,
+      "staff": "seawise船",
+      "content": "NIOVIS11188搭載工事　2/1VSAT開通",
+      "color": "#3b82f6"
+    },
+    {
+      "id": "2377",
+      "year": 2027,
+      "month": 2,
+      "day": 2,
+      "staff": "seawise船",
+      "content": "NIOVIS11188搭載工事　2/1VSAT開通",
+      "color": "#3b82f6"
+    },
+    {
+      "id": "2378",
+      "year": 2027,
+      "month": 2,
+      "day": 3,
+      "staff": "seawise船",
+      "content": "NIOVIS11188搭載工事　2/1VSAT開通",
+      "color": "#3b82f6"
+    },
+    {
+      "id": "2379",
+      "year": 2027,
+      "month": 2,
+      "day": 4,
+      "staff": "seawise船",
+      "content": "NIOVIS11188搭載工事　2/1VSAT開通",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -19006,7 +19042,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2376,
+  "next_id": 2380,
   "reminders": [
     {
       "id": "1",
