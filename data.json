@@ -19025,6 +19025,15 @@
       "staff": "seawise船",
       "content": "JMU津5313　1/27~28訪船",
       "color": "#3b82f6"
+    },
+    {
+      "id": "2381",
+      "year": 2026,
+      "month": 12,
+      "day": 25,
+      "staff": "石井",
+      "content": "在宅",
+      "color": "#fdba74"
     }
   ],
   "staff": [
@@ -19051,7 +19060,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2381,
+  "next_id": 2382,
   "reminders": [
     {
       "id": "1",
