@@ -19043,6 +19043,15 @@
       "staff": "MOL/MOLDB",
       "content": "HO2584　TSSDが行けるならFT発送",
       "color": "#fef08a"
+    },
+    {
+      "id": "2398",
+      "year": 2027,
+      "month": 1,
+      "day": 6,
+      "staff": "備考",
+      "content": "未払い申請　1/6～",
+      "color": "#86efac"
     }
   ],
   "staff": [
@@ -19069,7 +19078,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2398,
+  "next_id": 2399,
   "reminders": [
     {
       "id": "1",
