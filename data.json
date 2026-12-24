@@ -19070,6 +19070,51 @@
       "staff": "常石標準搭載",
       "content": "SS415 D/L（JRCS計測点追加完了・EMS・船陸確認）",
       "color": "#3b82f6"
+    },
+    {
+      "id": "2389",
+      "year": 2027,
+      "month": 1,
+      "day": 25,
+      "staff": "TOWATECHNO",
+      "content": "S1642 FT搭載　サイバー　2/2試運転\nサイバー試験　2/25～の週",
+      "color": "#3b82f6"
+    },
+    {
+      "id": "2390",
+      "year": 2027,
+      "month": 1,
+      "day": 26,
+      "staff": "TOWATECHNO",
+      "content": "S1642 FT搭載　サイバー　2/2試運転\nサイバー試験　2/25～の週",
+      "color": "#3b82f6"
+    },
+    {
+      "id": "2391",
+      "year": 2027,
+      "month": 1,
+      "day": 27,
+      "staff": "TOWATECHNO",
+      "content": "S1642 FT搭載　サイバー　2/2試運転\nサイバー試験　2/25～の週",
+      "color": "#3b82f6"
+    },
+    {
+      "id": "2392",
+      "year": 2027,
+      "month": 1,
+      "day": 28,
+      "staff": "TOWATECHNO",
+      "content": "S1642 FT搭載　サイバー　2/2試運転\nサイバー試験　2/25～の週",
+      "color": "#3b82f6"
+    },
+    {
+      "id": "2393",
+      "year": 2027,
+      "month": 1,
+      "day": 29,
+      "staff": "TOWATECHNO",
+      "content": "S1642 FT搭載　サイバー　2/2試運転\nサイバー試験　2/25～の週",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -19096,7 +19141,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2389,
+  "next_id": 2394,
   "reminders": [
     {
       "id": "1",
