@@ -19185,7 +19185,7 @@
       "remind_days_before": 0,
       "note": "",
       "created_at": "2026-12-15T08:01:36.671610",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "15",
