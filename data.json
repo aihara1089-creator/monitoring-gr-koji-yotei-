@@ -19016,6 +19016,15 @@
       "staff": "TOWATECHNO",
       "content": "大島S11188　NIOVIS\n2/5竣工\nVSAT RACK内に搭載　CEアダプタ\n荷物：造船所へ発送済み　到着確認必要　香焼",
       "color": "#8b5cf6"
+    },
+    {
+      "id": "2395",
+      "year": 2027,
+      "month": 1,
+      "day": 15,
+      "staff": "MOL/MOLDB",
+      "content": "RURI WAVE　FT発送",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -19042,7 +19051,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2395,
+  "next_id": 2396,
   "reminders": [
     {
       "id": "1",
