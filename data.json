@@ -19025,6 +19025,15 @@
       "staff": "MOL/MOLDB",
       "content": "RURI WAVE　FT発送",
       "color": "#fef08a"
+    },
+    {
+      "id": "2396",
+      "year": 2027,
+      "month": 1,
+      "day": 5,
+      "staff": "seawise船",
+      "content": "太洋海運向け発送　MSR",
+      "color": "#fef08a"
     }
   ],
   "staff": [
@@ -19051,7 +19060,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2396,
+  "next_id": 2397,
   "reminders": [
     {
       "id": "1",
