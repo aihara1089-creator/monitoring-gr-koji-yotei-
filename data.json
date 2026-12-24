@@ -19025,6 +19025,51 @@
       "staff": "松永",
       "content": "年休",
       "color": "#fca5a5"
+    },
+    {
+      "id": "2383",
+      "year": 2027,
+      "month": 1,
+      "day": 25,
+      "staff": "常石標準搭載",
+      "content": "S1642 FT搭載",
+      "color": "#3b82f6"
+    },
+    {
+      "id": "2384",
+      "year": 2027,
+      "month": 1,
+      "day": 26,
+      "staff": "常石標準搭載",
+      "content": "S1642 FT搭載",
+      "color": "#3b82f6"
+    },
+    {
+      "id": "2385",
+      "year": 2027,
+      "month": 1,
+      "day": 27,
+      "staff": "常石標準搭載",
+      "content": "S1642 FT搭載",
+      "color": "#3b82f6"
+    },
+    {
+      "id": "2386",
+      "year": 2027,
+      "month": 1,
+      "day": 28,
+      "staff": "常石標準搭載",
+      "content": "S1642 FT搭載",
+      "color": "#3b82f6"
+    },
+    {
+      "id": "2387",
+      "year": 2027,
+      "month": 1,
+      "day": 29,
+      "staff": "常石標準搭載",
+      "content": "S1642 FT搭載",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -19051,7 +19096,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2383,
+  "next_id": 2388,
   "reminders": [
     {
       "id": "1",
