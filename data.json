@@ -19164,7 +19164,15 @@
       "note": "",
       "enabled": true,
       "created_at": "2026-12-23T00:05:51.342130"
+    },
+    {
+      "id": "21",
+      "schedule_id": "2395",
+      "remind_days_before": 1,
+      "note": "",
+      "enabled": true,
+      "created_at": "2026-12-24T06:19:25.402663"
     }
   ],
-  "reminder_next_id": 21
+  "reminder_next_id": 22
 }
