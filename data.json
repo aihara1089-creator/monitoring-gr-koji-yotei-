@@ -19070,6 +19070,15 @@
       "staff": "seawise船",
       "content": "S3150  2027/1月末竣工、2月上旬引渡し",
       "color": "#3b82f6"
+    },
+    {
+      "id": "2401",
+      "year": 2027,
+      "month": 1,
+      "day": 15,
+      "staff": "seawise船",
+      "content": "大洋海運S3157 \n1/15　NCOネット技師立合い・開通\n1月中旬　サンルイ検査予定",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -19096,7 +19105,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2401,
+  "next_id": 2402,
   "reminders": [
     {
       "id": "1",
