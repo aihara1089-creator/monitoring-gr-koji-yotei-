@@ -338,6 +338,14 @@
     .dup-presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
     @media print { .span-bar .rz-handle { display: none; } }
 
+    /* ===== 横スクロール補助（左右の矢印ボタン） ===== */
+    .hs-arrow { position: fixed; z-index: 80; width: 34px; height: 54px; border-radius: 17px; border: 1px solid rgba(30,58,138,0.35); background: rgba(255,255,255,0.92); color: #1e3a8a; font-size: 16px; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.22); display: none; align-items: center; justify-content: center; padding: 0; user-select: none; touch-action: none; transition: opacity .15s, background .15s; }
+    .hs-arrow:hover { background: #dbeafe; }
+    .hs-arrow:active { background: #bfdbfe; }
+    .hs-arrow:disabled { opacity: 0.25; cursor: default; background: rgba(255,255,255,0.92); }
+    .hs-arrow.show { display: flex; }
+    @media print { .hs-arrow { display: none !important; } }
+
     /* ===== 今日強調 ===== */
     th.today-col { background: #fef9c3 !important; color: #1e293b !important; }
     th.today-col .day-num, th.today-col .day-wd { color: #1e293b; opacity: 1; }
@@ -472,7 +480,7 @@
     <div class="nav-month-label" id="monthLabel">読み込み中...</div>
     <button class="btn btn-outline btn-icon" onclick="changeMonth(1)" title="翌月">▶</button>
   </div>
-  <button class="btn btn-outline btn-sm" onclick="goToday()">今月</button>
+  <button class="btn btn-outline btn-sm" onclick="goToday()" title="今日の列へ移動">今日</button>
   <button class="btn btn-outline btn-sm hist-btn" id="undoBtn" onclick="doUndo()" disabled title="元に戻す (Ctrl+Z)">↶ 元に戻す</button>
   <button class="btn btn-outline btn-sm hist-btn" id="redoBtn" onclick="doRedo()" disabled title="やり直し (Ctrl+Y)">↷ やり直し</button>
 
@@ -515,7 +523,7 @@
       <input type="checkbox" id="filterKr" checked onchange="toggleFilter('kr',this)"> 🇰🇷 韓国祝日
     </label>
 
-    <span class="filter-label" style="font-weight:500;" title="予定バーの操作">操作: ドラッグ＝移動 ／ Ctrl(Option)+ドラッグ＝複製 ／ バーの端をドラッグ＝期間変更 ／ Ctrl+Z＝元に戻す</span>
+    <span class="filter-label" style="font-weight:500;" title="予定バーの操作">操作: ドラッグ＝移動 ／ Ctrl(Option)+ドラッグ＝複製 ／ バーの端をドラッグ＝期間変更 ／ Ctrl+Z＝元に戻す ／ 日付の行でホイール＝横スクロール</span>
     <div style="margin-left:auto;">
       <span id="entryCount" style="font-size:11px;color:var(--text-muted);"></span>
     </div>
@@ -823,6 +831,9 @@
 <div class="ctx-menu hidden" id="ctxMenu"></div>
 
 <!-- ===== コピーバナー ===== -->
+<button type="button" class="hs-arrow" id="hsLeft" aria-label="左へスクロール" title="左へ（押し続けると連続で動きます）">◀</button>
+<button type="button" class="hs-arrow" id="hsRight" aria-label="右へスクロール" title="右へ（押し続けると連続で動きます）">▶</button>
+
 <div class="copy-banner hidden" id="copyBanner">
   <span class="copy-banner-text" id="copyBannerText"></span>
   <span style="font-size:11px;opacity:0.7;">貼り付けたいセルをクリック / Escでキャンセル</span>
@@ -1067,12 +1078,23 @@ async function autoRefresh() {
 }
 
 // ===== カレンダー読み込み =====
+let _loadedYM = null;   // 直前に表示した年月（横スクロール位置を維持するか判定）
 async function loadSchedule() {
+  const wrapper = document.querySelector('.table-wrapper');
+  const keepLeft = wrapper ? wrapper.scrollLeft : 0;
+  const sameMonth = _loadedYM === `${currentYear}-${currentMonth}`;
   document.getElementById('scheduleTable').innerHTML = `<div class="loading"><div class="spinner"></div><div>読み込み中...</div></div>`;
   try {
     scheduleData = await API.getSchedule(currentYear, currentMonth);
     updateMonthLabel();
     renderTable();
+    // 横スクロール: 同じ月の再読み込み（編集後など）は位置を維持。月が変わったら、今月なら今日の列へ／他の月は先頭へ
+    if (wrapper) {
+      if (sameMonth) wrapper.scrollLeft = keepLeft;
+      else if (!scrollToToday(false)) wrapper.scrollLeft = 0;
+    }
+    _loadedYM = `${currentYear}-${currentMonth}`;
+    updateHsArrows();
     renderStaffPanel();
     renderSummary();
     if (vesselData && vesselData.loaded && !vesselData.locked) vsWarnRefresh();
@@ -1425,6 +1447,7 @@ function renderTable() {
   requestAnimationFrame(() => {
     updateTheadPosition();
     overlayBarLabels();
+    updateHsArrows();
   });
 }
 
@@ -1839,9 +1862,14 @@ function changeMonth(delta) {
 
 function goToday() {
   const t = new Date();
-  currentYear = t.getFullYear();
-  currentMonth = t.getMonth() + 1;
-  loadSchedule();
+  const y = t.getFullYear(), m = t.getMonth() + 1;
+  if (scheduleData && y === currentYear && m === currentMonth) {
+    scrollToToday(true);      // 表示中の月が今月ならスクロールだけ
+    return;
+  }
+  currentYear = y;
+  currentMonth = m;
+  loadSchedule();             // 月が変わるので読み込み後に今日の列へ自動スクロール
 }
 
 function buildJumpDropdown() {
@@ -2140,9 +2168,12 @@ document.addEventListener('mousedown', (e) => {
   try { ids = JSON.parse(bar.dataset.groupIds || '[]'); } catch (err) {}
   const days = ids.map(g => Number(g.day));
   if (!days.length) return;
+  const wrapperEl = document.querySelector('.table-wrapper');
+  const wrBox = wrapperEl.getBoundingClientRect(), wrScroll = wrapperEl.scrollLeft;
   const cols = [...document.querySelectorAll('#scheduleTable thead th.th-day')].map(th => {
     const r = th.getBoundingClientRect();
-    return { day: Number(th.dataset.day), left: r.left, right: r.right };
+    // スクロールしても変わらない座標（表の左端基準）で持つ。ドラッグ中の自動スクロールに対応するため
+    return { day: Number(th.dataset.day), left: r.left - wrBox.left + wrScroll, right: r.right - wrBox.left + wrScroll };
   }).filter(c => c.right - c.left > 0);
   const edge = h.dataset.edge;
   const visStart = Math.min(...days), visEnd = Math.max(...days);
@@ -2156,7 +2187,9 @@ document.addEventListener('mousedown', (e) => {
   document.body.classList.add('resizing');
 }, true);
 
-function _resizeDayAt(x) {
+function _resizeDayAt(clientX) {
+  const w = document.querySelector('.table-wrapper');
+  const x = clientX - w.getBoundingClientRect().left + w.scrollLeft;   // 表の左端基準の座標へ
   const cols = resizeState.cols;
   if (!cols.length) return resizeState.orig;
   if (x < cols[0].left) return cols[0].day;
@@ -2181,11 +2214,20 @@ function _resizeDraw() {
     wrapper.appendChild(st.ghost);
   }
   const wr = wrapper.getBoundingClientRect();
-  st.ghost.style.left = (ca.left - wr.left + wrapper.scrollLeft) + 'px';
+  st.ghost.style.left = ca.left + 'px';
   st.ghost.style.width = (cb.right - ca.left) + 'px';
   st.ghost.style.top = (st.barRect.top - wr.top + wrapper.scrollTop) + 'px';
   st.ghost.style.height = st.barRect.height + 'px';
   st.ghost.firstChild.textContent = `${currentMonth}/${a}〜${currentMonth}/${b}（${b - a + 1}日間）`;
+}
+
+function _resizeUpdate(clientX) {
+  const st = resizeState;
+  if (!st || st.busy || !st.moved) return;
+  let day = _resizeDayAt(clientX);
+  if (st.edge === 'end') day = Math.max(day, st.visStart); else day = Math.min(day, st.visEnd);
+  st.target = day;
+  _resizeDraw();
 }
 
 document.addEventListener('mousemove', (e) => {
@@ -2193,10 +2235,8 @@ document.addEventListener('mousemove', (e) => {
   if (!st || st.busy) return;
   if (Math.abs(e.clientX - st.x0) > 3) st.moved = true;
   if (!st.moved) return;
-  let day = _resizeDayAt(e.clientX);
-  if (st.edge === 'end') day = Math.max(day, st.visStart); else day = Math.min(day, st.visEnd);
-  st.target = day;
-  _resizeDraw();
+  _resizeUpdate(e.clientX);
+  autoScrollKick(e.clientX, e.clientY);
 });
 
 document.addEventListener('mouseup', async () => {
@@ -2267,6 +2307,143 @@ async function applyResize(st) {
     showToast('期間の変更に失敗しました', 'error');
     await loadSchedule();
   }
+}
+
+// ===================================================
+// ===== 横スクロール補助（マウス向け） =====
+// ===================================================
+const STAFF_COL_W = 90;        // 担当者名の列幅（固定表示）
+const DAY_COL_W = 44;          // 1日の列幅
+const _wrapper = () => document.querySelector('.table-wrapper');
+
+// 1) 日付の見出し行・担当者名の列の上でマウスホイール → 横スクロール
+//    表の中身の上では今までどおり縦スクロール（ページが動かなくなるのを防ぐ）。端まで行ったらページ側へ譲る
+(function setupWheelScroll() {
+  const w = _wrapper();
+  if (!w) return;
+  w.addEventListener('wheel', (e) => {
+    if (e.ctrlKey || e.metaKey) return;                           // ブラウザの拡大縮小は邪魔しない
+    if (!e.target.closest || !e.target.closest('thead, td.staff-name')) return;
+    if (w.scrollWidth <= w.clientWidth + 1) return;
+    let d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+    if (!d) return;
+    if (e.deltaMode === 1) d *= 16; else if (e.deltaMode === 2) d *= w.clientWidth;
+    const max = w.scrollWidth - w.clientWidth;
+    if ((d < 0 && w.scrollLeft <= 0) || (d > 0 && w.scrollLeft >= max - 1)) return;   // 端 → ページを縦に動かす
+    e.preventDefault();
+    w.scrollLeft += d;
+  }, { passive: false });
+})();
+
+// 2) 表の左右に ◀ ▶ ボタン（クリック=1週間、押し続け=連続）
+let _hsHold = { timer: 0, raf: 0, dir: 0, long: false };
+
+function updateHsArrows() {
+  const w = _wrapper(), L = document.getElementById('hsLeft'), R = document.getElementById('hsRight');
+  const box = document.querySelector('.table-container');
+  if (!w || !L || !R || !box) return;
+  const cr = box.getBoundingClientRect();
+  const canScroll = w.scrollWidth > w.clientWidth + 1;
+  const inView = cr.bottom > 140 && cr.top < window.innerHeight - 40;
+  const show = canScroll && inView;
+  L.classList.toggle('show', show); R.classList.toggle('show', show);
+  if (!show) return;
+  const hdr = (document.querySelector('.header')?.offsetHeight || 0) + (document.querySelector('.nav-bar')?.offsetHeight || 0);
+  const lo = Math.max(cr.top + 40, hdr + 50), hi = Math.min(cr.bottom - 70, window.innerHeight - 70);
+  const top = Math.max(lo, Math.min(hi, window.innerHeight / 2 - 27));
+  L.style.top = R.style.top = top + 'px';
+  L.style.left = (cr.left + STAFF_COL_W + 8) + 'px';
+  R.style.left = (Math.min(cr.right, window.innerWidth) - 8 - 34) + 'px';
+  const max = w.scrollWidth - w.clientWidth;
+  L.disabled = w.scrollLeft <= 0;
+  R.disabled = w.scrollLeft >= max - 1;
+}
+
+function _hsStop() {
+  clearTimeout(_hsHold.timer); cancelAnimationFrame(_hsHold.raf);
+  _hsHold.timer = 0; _hsHold.raf = 0;
+}
+function _hsLoop() {
+  const w = _wrapper();
+  if (!w || !_hsHold.dir) return;
+  w.scrollLeft += _hsHold.dir * 16;
+  _hsHold.raf = requestAnimationFrame(_hsLoop);
+}
+function _hsDown(dir, e) {
+  if (e.button !== undefined && e.button !== 0) return;
+  e.preventDefault();
+  _hsStop();
+  _hsHold.dir = dir; _hsHold.long = false;
+  _hsHold.timer = setTimeout(() => { _hsHold.long = true; _hsLoop(); }, 280);   // 長押しで連続スクロール
+}
+function _hsUp() {
+  if (!_hsHold.dir) return;
+  const dir = _hsHold.dir, wasLong = _hsHold.long;
+  _hsStop(); _hsHold.dir = 0;
+  if (!wasLong) {                                                           // 短いクリック: 1週間分
+    const w = _wrapper();
+    if (w) w.scrollBy({ left: dir * DAY_COL_W * 7, behavior: 'smooth' });
+  }
+}
+(function setupArrows() {
+  const L = document.getElementById('hsLeft'), R = document.getElementById('hsRight');
+  if (!L || !R) return;
+  L.addEventListener('pointerdown', (e) => _hsDown(-1, e));
+  R.addEventListener('pointerdown', (e) => _hsDown(1, e));
+  window.addEventListener('pointerup', _hsUp);
+  window.addEventListener('pointercancel', _hsUp);
+  // キーボード操作（Enter/Space）
+  L.addEventListener('click', (e) => { if (e.detail === 0) _wrapper().scrollBy({ left: -DAY_COL_W * 7, behavior: 'smooth' }); });
+  R.addEventListener('click', (e) => { if (e.detail === 0) _wrapper().scrollBy({ left: DAY_COL_W * 7, behavior: 'smooth' }); });
+  const w = _wrapper();
+  if (w) w.addEventListener('scroll', updateHsArrows, { passive: true });
+  window.addEventListener('scroll', updateHsArrows, { passive: true });
+  window.addEventListener('resize', updateHsArrows);
+})();
+
+// 3) バーのドラッグ（移動・期間変更）中、表の左右端にポインタを寄せると自動で横スクロール
+const AS = { x: null, y: null, raf: 0 };
+function autoScrollKick(x, y) {
+  AS.x = x; AS.y = y;
+  if (!AS.raf) AS.raf = requestAnimationFrame(autoScrollTick);
+}
+function autoScrollTick() {
+  AS.raf = 0;
+  const resizing = resizeState && resizeState.moved && !resizeState.busy;
+  if (!dragState && !resizing) return;                    // ドラッグが終わったら止まる
+  const w = _wrapper();
+  if (!w || AS.x == null) return;
+  const r = w.getBoundingClientRect();
+  const ZONE = 80, MAX = 24;
+  const rightEdge = Math.min(r.right, window.innerWidth);
+  const leftEdge = r.left + STAFF_COL_W;                  // 担当者名の列は固定表示なので、その右から数える
+  const inside = AS.y >= r.top && AS.y <= r.bottom && AS.x >= r.left - 30 && AS.x <= r.right + 30;
+  let v = 0;
+  if (inside) {
+    if (AS.x > rightEdge - ZONE) v = Math.min(MAX, (AS.x - (rightEdge - ZONE)) / ZONE * MAX);
+    else if (AS.x < leftEdge + ZONE) v = -Math.min(MAX, ((leftEdge + ZONE) - AS.x) / ZONE * MAX);
+  }
+  if (v) {
+    const before = w.scrollLeft;
+    w.scrollLeft += v;
+    if (resizing && w.scrollLeft !== before) _resizeUpdate(AS.x);   // スクロールで対象の日が変わるので更新
+  }
+  AS.raf = requestAnimationFrame(autoScrollTick);
+}
+// 予定バーの移動ドラッグ（HTML5 DnD）中はポインタ位置を dragover で受け取る
+document.addEventListener('dragover', (e) => { if (dragState) autoScrollKick(e.clientX, e.clientY); }, true);
+
+// 5) 今日の列へスクロール（今月を開いたとき自動／「今日」ボタン）
+function scrollToToday(smooth) {
+  const w = _wrapper();
+  const th = w && w.querySelector('th.today-col');
+  if (!th) return false;
+  const tr = th.getBoundingClientRect(), wr = w.getBoundingClientRect();
+  if (tr.width <= 0) return false;                         // 土日などを非表示にしていて列が無い
+  const x = tr.left - wr.left + w.scrollLeft;              // 今日の列の位置（表の左端基準）
+  const target = Math.max(0, x - STAFF_COL_W - DAY_COL_W * 3);   // 前の3日分を見せる
+  w.scrollTo({ left: target, behavior: smooth ? 'smooth' : 'auto' });
+  return true;
 }
 
 // ===== セルクリック =====
