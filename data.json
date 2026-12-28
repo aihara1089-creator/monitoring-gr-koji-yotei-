@@ -19106,6 +19106,15 @@
       "staff": "MOL/MOLDB",
       "content": "azbilテスト MARVEL PELICAN",
       "color": "#3b82f6"
+    },
+    {
+      "id": "2406",
+      "year": 2027,
+      "month": 2,
+      "day": 1,
+      "staff": "石井",
+      "content": "年休",
+      "color": "#fca5a5"
     }
   ],
   "staff": [
@@ -19132,7 +19141,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2406,
+  "next_id": 2407,
   "reminders": [
     {
       "id": "1",
