@@ -19115,6 +19115,15 @@
       "staff": "石井",
       "content": "年休",
       "color": "#fca5a5"
+    },
+    {
+      "id": "2407",
+      "year": 2027,
+      "month": 1,
+      "day": 13,
+      "staff": "相原",
+      "content": "コンテック",
+      "color": "#3b82f6"
     }
   ],
   "staff": [
@@ -19141,7 +19150,7 @@
     "TSSD",
     "備考"
   ],
-  "next_id": 2407,
+  "next_id": 2408,
   "reminders": [
     {
       "id": "1",
